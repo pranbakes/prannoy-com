@@ -65,7 +65,7 @@ export default async function PoemsIndex({
           href="https://www.instagram.com/poetryonreceipts/"
           target="_blank"
           rel="noreferrer"
-          className="text-pen underline underline-offset-4 hover:text-ink"
+          className="text-pen underline underline-offset-4 transition-colors hover:text-ink"
         >
           Poetry on Receipts
         </a>

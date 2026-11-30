@@ -19,7 +19,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-8 border-b border-dashed border-rule pb-1 text-sm text-muted hover:text-pen"
+          className="mt-8 border-b border-dashed border-rule pb-1 text-sm text-muted transition-colors hover:text-pen"
         >
           back to the front page
         </Link>

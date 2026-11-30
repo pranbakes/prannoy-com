@@ -78,13 +78,13 @@ export default async function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/essays"
-                className="border border-paper px-4 py-2 font-sans text-sm hover:bg-paper hover:text-board"
+                className="border border-paper px-4 py-2 font-sans text-sm transition-colors hover:bg-paper hover:text-board"
               >
                 Read the essays
               </Link>
               <Link
                 href="/projects"
-                className="border border-muted-board px-4 py-2 font-sans text-sm text-muted-board hover:border-paper hover:text-paper"
+                className="border border-muted-board px-4 py-2 font-sans text-sm text-muted-board transition-colors hover:border-paper hover:text-paper"
               >
                 See what I&apos;ve built
               </Link>
@@ -137,7 +137,7 @@ export default async function Home() {
           </ul>
           <Link
             href="/essays"
-            className="mt-4 inline-block font-hand text-lg text-pen hover:text-ink"
+            className="mt-4 inline-block font-hand text-lg text-pen transition-colors hover:text-ink"
           >
             all essays →
           </Link>
@@ -159,7 +159,7 @@ export default async function Home() {
                         href={entry.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="font-serif text-list-title hover:text-pen"
+                        className="font-serif text-list-title transition-colors hover:text-pen"
                       >
                         {entry.title}
                       </a>
@@ -180,7 +180,7 @@ export default async function Home() {
             </div>
             <Link
               href="/projects"
-              className="mt-4 inline-block font-hand text-lg text-pen hover:text-ink"
+              className="mt-4 inline-block font-hand text-lg text-pen transition-colors hover:text-ink"
             >
               all projects →
             </Link>
@@ -193,7 +193,7 @@ export default async function Home() {
           <NewsletterSignup />
           <Link
             href="/poems"
-            className="mt-10 inline-block font-serif text-list-title hover:text-pen"
+            className="mt-10 inline-block font-serif text-list-title transition-colors hover:text-pen"
           >
             Poems →
           </Link>
