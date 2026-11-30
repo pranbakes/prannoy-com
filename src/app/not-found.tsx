@@ -4,7 +4,7 @@ import SiteChrome from "@/components/site-chrome";
 import { Circle } from "@/components/red-pen";
 
 export const metadata: Metadata = {
-  title: "Not found — Prannoy Nambiar",
+  title: "Not found · Prannoy Nambiar",
 };
 
 export default function NotFound() {
