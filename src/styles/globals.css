@@ -29,3 +29,27 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/* Focus. The ring has to clear 3:1 against whatever surface it sits on, so
+   it switches inside the dark board sections. On paper, pen is 5.01:1 and
+   pen-board only 2.71:1; on board those invert to 2.44:1 and 4.51:1. */
+:root {
+  --focus-ring: var(--color-pen);
+}
+
+.bg-board {
+  --focus-ring: var(--color-pen-board);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Even line lengths on short headings. Browsers stop balancing past a few
+   lines, so body copy is left to wrap normally. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}

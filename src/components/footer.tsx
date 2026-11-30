@@ -15,7 +15,7 @@ export default function Footer() {
               href={social.href}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-paper"
+              className="transition-colors hover:text-paper"
             >
               {social.label}
             </a>

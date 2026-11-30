@@ -84,7 +84,7 @@ export default function NewsletterSignup() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="border border-ink px-4 py-2 font-sans text-sm hover:bg-ink hover:text-paper disabled:opacity-60"
+              className="border border-ink px-4 py-2 font-sans text-sm transition-colors hover:bg-ink hover:text-paper disabled:opacity-60"
             >
               {status === "loading" ? "…" : "subscribe"}
             </button>
