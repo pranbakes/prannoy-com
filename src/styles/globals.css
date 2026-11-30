@@ -53,3 +53,13 @@ h2,
 h3 {
   text-wrap: balance;
 }
+
+/* Avoid an orphaned word on the last line of body copy. Unlike balance,
+   pretty has no line-count limit. Poem lines are divs carrying the poet's
+   own breaks, so they are left out of this by construction. */
+p,
+li,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
