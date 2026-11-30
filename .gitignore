@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Claude Code personal settings (hooks, local permissions)
+.claude/settings.local.json
+
+# Impeccable downloads its platform engine per machine
+.claude/skills/impeccable/scripts/bin/
