@@ -45,13 +45,13 @@ export default async function AboutPage() {
           />
         </div>
 
-        <div className="max-w-[520px] space-y-6 font-serif text-essay-body leading-relaxed">
+        <div className="max-w-[440px] space-y-6 font-serif text-essay-body leading-relaxed">
           {about?.bio && <DocumentRenderer document={about.bio} />}
         </div>
       </div>
 
       {about?.workingTogether && (
-        <div className="mt-16 max-w-[520px]">
+        <div className="mt-16 max-w-[440px]">
           <h2 className="font-serif text-list-title font-medium">
             Get in touch
           </h2>
@@ -65,7 +65,7 @@ export default async function AboutPage() {
       )}
 
       {about?.forEditors && (
-        <div className="mt-16 max-w-[520px] border-t border-dashed border-rule pt-6">
+        <div className="mt-16 max-w-[440px] border-t border-dashed border-rule pt-6">
           <h2 className="font-hand text-lg text-pen">for editors</h2>
           <p className="mt-2 whitespace-pre-line text-sm text-muted">
             {about.forEditors}
