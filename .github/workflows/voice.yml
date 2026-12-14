@@ -29,17 +29,22 @@ jobs:
       - name: Lint changed copy
         env:
           EVENT: ${{ github.event_name }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
           PUSH_BEFORE: ${{ github.event.before }}
           HEAD: ${{ github.sha }}
         run: |
-          BASE="$PUSH_BEFORE"
-          [ "$EVENT" = "pull_request" ] && BASE="$PR_BASE"
-          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
-            echo "No base commit to diff against; skipping."
-            exit 0
+          if [ "$EVENT" = "pull_request" ]; then
+            # Three dots: only what this PR changes since it split from the
+            # base branch, not what landed on main in the meantime.
+            RANGE="origin/$BASE_REF...HEAD"
+          else
+            if [ -z "$PUSH_BEFORE" ] || [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              echo "No base commit to diff against; skipping."
+              exit 0
+            fi
+            RANGE="$PUSH_BEFORE..$HEAD"
           fi
-          mapfile -t FILES < <(git diff --name-only --diff-filter=AMR "$BASE" "$HEAD" -- content src/app src/components)
+          mapfile -t FILES < <(git diff --name-only --diff-filter=AMR "$RANGE" -- content src/app src/components)
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "No copy changed."
             exit 0
