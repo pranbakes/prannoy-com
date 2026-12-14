@@ -1,0 +1,11 @@
+{
+  "_comment": "Exact phrases that are fine even though a rule matches them. Optional \"rule\" and \"file\" narrow the exception. Prannoy edits this file; agents don't.",
+  "allow": [
+    {
+      "rule": "employer-name",
+      "file": "content/essays/the-full-loop-from-learning-to-proof-of-capability/index.mdoc",
+      "text": "eight in ten learners on Coursera",
+      "_why": "Cited stat. Prannoy approved keeping it, 2026-12-07."
+    }
+  ]
+}
