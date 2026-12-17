@@ -7,7 +7,7 @@ import Shelf from "@/components/shelf";
 import Stanza from "@/components/stanza";
 import type { PoemStanza } from "@/lib/poem-body";
 import { reader } from "@/lib/reader";
-import { drawingYears, joinWithAnd, shortTitle } from "@/lib/room";
+import { shortTitle } from "@/lib/room";
 
 export default async function Home() {
   const [home, essays, poems, projects, drawings, shelf] = await Promise.all([
@@ -41,7 +41,6 @@ export default async function Home() {
       .sort((a, b) => (a.entry.order ?? 99) - (b.entry.order ?? 99));
 
   const pieces = drawings?.items ?? [];
-  const years = joinWithAnd(drawingYears(pieces));
 
   return (
     <>
@@ -130,10 +129,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-11 px-6 pb-14 sm:grid-cols-2 sm:pb-[84px]">
-        <section id="work" className="scroll-mt-8">
+      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-11 px-6 pb-14 sm:pb-[84px] md:grid-cols-3">
+        <section id="essays" className="scroll-mt-8">
           <ChipHeading shape="a" color="var(--color-board)">
-            For work
+            Essays
           </ChipHeading>
           <ul>
             {featuredEssays.map(({ slug, entry }) => (
@@ -141,9 +140,25 @@ export default async function Home() {
                 key={slug}
                 href={`/essays/${slug}`}
                 title={shortTitle(entry.title)}
-                note={`Essay, ${entry.date.slice(0, 4)}`}
+                note={entry.date.slice(0, 4)}
+                description={entry.dek}
               />
             ))}
+            <li className="border-t border-rule">
+              <Link
+                href="/essays"
+                className="block py-2.5 text-[16px] leading-[24px] font-medium text-maroon underline underline-offset-[3px] hover:text-ink"
+              >
+                All essays
+              </Link>
+            </li>
+          </ul>
+        </section>
+        <section id="work" className="scroll-mt-8">
+          <ChipHeading shape="b" color="var(--color-blue)">
+            Work
+          </ChipHeading>
+          <ul>
             {inColumn("work").map(({ slug, entry }) => (
               <Row
                 key={slug}
@@ -155,9 +170,9 @@ export default async function Home() {
             ))}
           </ul>
         </section>
-        <section id="making" className="scroll-mt-8">
-          <ChipHeading shape="b" color="var(--color-blue)">
-            For myself
+        <section id="play" className="scroll-mt-8">
+          <ChipHeading shape="c" color="var(--color-pop)">
+            Play
           </ChipHeading>
           <ul>
             {inColumn("self").map(({ slug, entry }) => (
@@ -169,15 +184,6 @@ export default async function Home() {
                 description={entry.description}
               />
             ))}
-            {pieces.length > 0 && (
-              <Row
-                href="#drawings"
-                title="Drawings"
-                note={["Marker, pen and watercolor", years]
-                  .filter(Boolean)
-                  .join(", ")}
-              />
-            )}
           </ul>
         </section>
       </div>
