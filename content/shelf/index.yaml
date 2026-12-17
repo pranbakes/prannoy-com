@@ -2,6 +2,7 @@ asOf: 2026-12-16
 nowReading:
   title: Heart of Darkness
   author: Joseph Conrad
+  url: https://www.goodreads.com/book/show/4902.Heart_of_Darkness
 receipt:
   image: /images/shelf/receipt.jpg
   place: Monkey Bar, New York
@@ -16,26 +17,37 @@ receipt:
 books:
   - title: East of Eden
     author: John Steinbeck
+    url: https://www.goodreads.com/book/show/4408.East_of_Eden
   - title: Zen and the Art of Motorcycle Maintenance
     author: Robert M. Pirsig
+    url: https://www.goodreads.com/book/show/629.Zen_and_the_Art_of_Motorcycle_Maintenance
   - title: Midnight’s Children
     author: Salman Rushdie
+    url: https://www.goodreads.com/book/show/14836.Midnight_s_Children
   - title: Cutting for Stone
     author: Abraham Verghese
+    url: https://www.goodreads.com/book/show/3591262-cutting-for-stone
   - title: Lonesome Dove
     author: Larry McMurtry
+    url: https://www.goodreads.com/book/show/256008.Lonesome_Dove
   - title: The God of Small Things
     author: Arundhati Roy
+    url: https://www.goodreads.com/book/show/9777.The_God_of_Small_Things
   - title: Small Things Like These
     author: Claire Keegan
+    url: https://www.goodreads.com/book/show/58662236-small-things-like-these
   - title: Siddhartha
     author: Hermann Hesse
+    url: https://www.goodreads.com/book/show/52036.Siddhartha
   - title: When Things Fall Apart
     author: Pema Chödrön
+    url: https://www.goodreads.com/book/show/19347541-when-things-fall-apart
   - title: A General Theory of Love
     author: Thomas Lewis, Fari Amini and Richard Lannon
+    url: https://www.goodreads.com/book/show/35711.A_General_Theory_of_Love
   - title: "Vedanta Treatise: The Eternities"
     author: A. Parthasarathy
+    url: https://www.goodreads.com/book/show/61332009-vedanta-treatise---the-eternities
 mentors:
   - name: Wassily Kandinsky
     role: painter

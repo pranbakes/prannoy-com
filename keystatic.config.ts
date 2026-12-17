@@ -123,13 +123,18 @@ export default config({
       schema: {
         asOf: fields.date({
           label: "Last updated",
-          description: 'Shows as "Now, December 2026" above the current book.',
+          description: 'Shows as "Now reading (December 2026)" above the current book.',
           validation: { isRequired: true },
         }),
         nowReading: fields.object(
           {
             title: fields.text({ label: "Title" }),
             author: fields.text({ label: "Author" }),
+            url: fields.url({
+              label: "Link",
+              description: "Where the title goes, such as its Goodreads page. Optional.",
+              validation: { isRequired: false },
+            }),
           },
           {
             label: "Now reading",
@@ -163,6 +168,11 @@ export default config({
           fields.object({
             title: fields.text({ label: "Title" }),
             author: fields.text({ label: "Author" }),
+            url: fields.url({
+              label: "Link",
+              description: "Where the title goes, such as its Goodreads page. Optional.",
+              validation: { isRequired: false },
+            }),
           }),
           {
             label: "Books I love",
