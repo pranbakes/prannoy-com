@@ -27,13 +27,14 @@ export default async function Drawings({
 
   return (
     <section id="drawings" className="bg-glow">
-      <div className="mx-auto max-w-[1120px] px-6 pt-18 pb-19">
+      <div className="mx-auto max-w-[1120px] px-6 pt-12 pb-8 sm:pt-18 sm:pb-19">
         <h2 className="mb-[30px] font-serif text-[clamp(40px,5.4vw,68px)] leading-none tracking-[-0.02em]">
           Drawings
         </h2>
-        <div className="flex flex-wrap items-start gap-6">
+        {/* Phones get two columns under the first piece, which runs across both. */}
+        <div className="max-sm:columns-2 max-sm:gap-x-5 sm:flex sm:flex-wrap sm:items-start sm:gap-6">
           {large.length > 0 && (
-            <div className="min-w-0 flex-[1_1_260px]">
+            <div className="min-w-0 flex-[1_1_260px] max-sm:contents max-sm:[&>:first-child]:[column-span:all]">
               {large.map((piece) => (
                 <Hung
                   key={piece.image}
@@ -44,7 +45,7 @@ export default async function Drawings({
             </div>
           )}
           {rest.length > 0 && (
-            <div className="min-w-0 flex-[3_1_420px] columns-[3_140px] gap-x-6">
+            <div className="min-w-0 flex-[3_1_420px] max-sm:contents sm:columns-[3_140px] sm:gap-x-6">
               {rest.map((piece) => (
                 <Hung
                   key={piece.image}
@@ -78,7 +79,7 @@ function Hung({
         sizes={sizes}
         className="h-auto w-full shadow-[0_2px_10px_rgb(42_21_18/0.28)]"
       />
-      <figcaption className="pt-2 pb-[22px] text-label leading-[1.4]">
+      <figcaption className="pt-2 pb-[18px] text-label sm:pb-[22px] leading-[1.4]">
         {[titleAndYear, piece.medium].filter(Boolean).join(". ")}
       </figcaption>
     </figure>

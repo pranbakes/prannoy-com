@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import NewsletterSignup from "@/components/newsletter-signup";
 import { reader } from "@/lib/reader";
 
 export const metadata: Metadata = {
@@ -44,9 +43,6 @@ export default async function EssaysIndex() {
           </li>
         )}
       </ul>
-      <div id="newsletter" className="mt-16 max-w-[760px] scroll-mt-8">
-        <NewsletterSignup />
-      </div>
     </div>
   );
 }

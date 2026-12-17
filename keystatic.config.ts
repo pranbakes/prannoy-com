@@ -43,6 +43,10 @@ export default config({
           description:
             "The line above the room. It comes from the opening poem, so change both together.",
         }),
+        kicker: fields.text({
+          label: "Line under the headline",
+          description: "Says whose site this is before anyone scrolls.",
+        }),
         openingPoem: fields.relationship({
           label: "Opening poem",
           description: "One stanza of this poem sits right under the room.",
@@ -224,7 +228,9 @@ export default config({
           publicPath: "/images/essays/",
         }),
         ogImage: fields.image({
-          label: "OG image",
+          label: "Share image",
+          description:
+            "Optional. Leave it empty and the site draws one from the title, 1200 x 630.",
           directory: "public/images/essays",
           publicPath: "/images/essays/",
         }),

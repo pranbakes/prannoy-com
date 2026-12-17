@@ -2,10 +2,18 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { reader } from "@/lib/reader";
+import { splitTitle } from "@/lib/room";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+const FLOOR = 96;
+const TILE = { width: 480, height: 300 };
+
+const read = (file: string, encoding?: "base64") =>
+  readFile(path.join(process.cwd(), file), encoding);
+
+/** A shared essay: the title on the chalkboard, above the terrazzo floor. */
 export default async function Image({
   params,
 }: {
@@ -16,20 +24,21 @@ export default async function Image({
 
   if (entry?.ogImage) {
     try {
-      const bytes = await readFile(
-        path.join(process.cwd(), "public", entry.ogImage)
-      );
+      const bytes = (await read(`public${entry.ogImage}`)) as Buffer;
       return new Response(new Uint8Array(bytes), {
         headers: { "Content-Type": "image/png" },
       });
     } catch {
-      // frontmatter points at a missing file — fall through to the generated fallback
+      // The entry points at a missing file, so draw one instead.
     }
   }
 
-  const fontData = await readFile(
-    path.join(process.cwd(), "src/fonts/EBGaramond-Medium.woff")
-  );
+  const [font, face, terrazzo] = await Promise.all([
+    read("src/fonts/EBGaramond-Medium.woff") as Promise<Buffer>,
+    read("public/images/brand/line-face.png", "base64"),
+    read("public/images/brand/terrazzo.svg", "base64"),
+  ]);
+  const { title, subtitle } = splitTitle(entry?.title ?? "Prannoy Nambiar");
 
   return new ImageResponse(
     (
@@ -39,44 +48,86 @@ export default async function Image({
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
-          justifyContent: "center",
           backgroundColor: "#1e2b24",
-          padding: "80px",
+          fontFamily: "EB Garamond",
+          fontWeight: 500,
         }}
       >
         <div
           style={{
-            fontFamily: "EB Garamond",
-            fontSize: 64,
-            fontWeight: 500,
-            color: "#f8f5ec",
-            lineHeight: 1.2,
-            maxWidth: 1000,
+            flex: 1,
+            display: "flex",
+            alignItems: "stretch",
+            justifyContent: "space-between",
+            padding: "58px 72px 44px",
           }}
         >
-          {entry?.title ?? "Prannoy Nambiar"}
+          <div
+            style={{
+              width: 760,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+            }}
+          >
+            <div style={{ display: "flex", flexDirection: "column" }}>
+              <div
+                style={{
+                  fontSize: title.length > 32 ? 80 : 104,
+                  lineHeight: 1.06,
+                  letterSpacing: "-0.02em",
+                  color: "#f8f5ec",
+                }}
+              >
+                {title}
+              </div>
+              {subtitle && (
+                <div
+                  style={{
+                    marginTop: 22,
+                    fontSize: 46,
+                    lineHeight: 1.2,
+                    color: "#a3aca5",
+                  }}
+                >
+                  {subtitle}
+                </div>
+              )}
+            </div>
+            <div style={{ fontSize: 40, color: "#f2b33d" }}>
+              Prannoy Nambiar
+            </div>
+          </div>
+          <img
+            src={`data:image/png;base64,${face}`}
+            alt=""
+            width={262}
+            height={425}
+          />
         </div>
         <div
           style={{
-            marginTop: 32,
-            fontSize: 28,
-            color: "#f2b33d",
+            height: FLOOR,
+            display: "flex",
+            overflow: "hidden",
+            backgroundColor: "#f8f5ec",
           }}
         >
-          prannoy.com
+          {[0, 1, 2].map((i) => (
+            <img
+              key={i}
+              src={`data:image/svg+xml;base64,${terrazzo}`}
+              alt=""
+              {...TILE}
+            />
+          ))}
         </div>
       </div>
     ),
     {
       ...size,
       fonts: [
-        {
-          name: "EB Garamond",
-          data: fontData,
-          style: "normal",
-          weight: 500,
-        },
+        { name: "EB Garamond", data: font, style: "normal", weight: 500 },
       ],
     }
   );

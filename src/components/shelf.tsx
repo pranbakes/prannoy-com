@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ChipHeading, chipShapes } from "@/components/chip";
+import ShelfList from "@/components/shelf-list";
 import { localImageSize } from "@/lib/local-image";
 import type { reader } from "@/lib/reader";
 import { monthAndYear } from "@/lib/room";
@@ -17,11 +18,11 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
 
   return (
     <>
-      <section className="terrazzo py-16">
-        <div className="mx-auto max-w-[1120px] px-6">
-          <div className="flex flex-wrap gap-11 bg-mundu p-[clamp(24px,4vw,52px)]">
+      <section className="terrazzo py-8 sm:py-16">
+        <div className="mx-auto max-w-[1120px] sm:px-6">
+          <div className="flex flex-wrap gap-8 bg-mundu sm:gap-11 p-[clamp(24px,4vw,52px)]">
             {receipt.image && (
-              <figure className="max-w-[370px] min-w-0 flex-[1_1_280px]">
+              <figure className="min-w-0 flex-[1_1_280px] max-sm:max-w-[290px] sm:max-w-[370px]">
                 <Image
                   src={receipt.image}
                   alt={`Handwritten poem on the back of a receipt: ${receipt.transcript}`}
@@ -43,7 +44,7 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
                 </figcaption>
               </figure>
             )}
-            <div className="flex min-w-0 flex-[1.5_1_300px] flex-col justify-between gap-10">
+            <div className="flex min-w-0 flex-[1.5_1_300px] flex-col justify-between gap-9">
               {receipt.quote && (
                 <h2 className="flex flex-col gap-[0.28em] font-serif text-[clamp(32px,4.3vw,55px)] leading-[1.1] tracking-[-0.015em] text-wrap text-maroon">
                   {receipt.quote.split("\n").map((line) => (
@@ -56,9 +57,9 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
                   <p className="mb-3.5 text-[18px] leading-tight font-semibold">
                     Now, {monthAndYear(shelf.asOf)}
                   </p>
-                  <div className="flex flex-wrap items-center gap-6">
+                  <div className="flex items-center gap-5 sm:gap-6">
                     <div
-                      className="flex aspect-square w-[clamp(190px,21vw,250px)] flex-none items-center justify-center bg-board text-center font-serif text-[clamp(27px,2.9vw,35px)] leading-[1.02] tracking-[-0.01em] text-glow"
+                      className="flex aspect-square w-[clamp(150px,21vw,250px)] flex-none items-center justify-center bg-board text-center font-serif text-[clamp(23px,2.9vw,35px)] leading-[1.02] tracking-[-0.01em] text-glow"
                       style={{ clipPath: chipShapes.book }}
                     >
                       <span className="block w-[72%]">{nowReading.title}</span>
@@ -77,12 +78,13 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-13 px-6 pt-19 pb-[84px] md:grid-cols-3">
+      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-10 px-6 pt-13 pb-14 md:grid-cols-3 md:pt-19 md:pb-[84px]">
         <section id="books" className="scroll-mt-8">
           <ChipHeading shape="a" color="var(--color-glow)">
             Books I love
           </ChipHeading>
-          <List
+          <ShelfList
+            noun="books"
             items={shelf.books.map((b) => ({ name: b.title, aside: b.author }))}
           />
         </section>
@@ -90,7 +92,8 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
           <ChipHeading shape="b" color="var(--color-pop)">
             Creative mentors
           </ChipHeading>
-          <List
+          <ShelfList
+            noun="mentors"
             items={shelf.mentors.map((m) => ({ name: m.name, aside: m.role }))}
           />
         </section>
@@ -98,27 +101,12 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
           <ChipHeading shape="c" color="var(--color-strat)">
             Music I love
           </ChipHeading>
-          <List items={shelf.music.map((name) => ({ name }))} />
+          <ShelfList
+            noun="artists"
+            items={shelf.music.map((name) => ({ name }))}
+          />
         </section>
       </div>
     </>
-  );
-}
-
-function List({ items }: { items: { name: string; aside?: string }[] }) {
-  return (
-    <ul>
-      {items.map(({ name, aside }) => (
-        <li
-          key={name}
-          className="flex flex-wrap items-baseline gap-x-2.5 border-t border-rule py-[9px]"
-        >
-          <span className="font-serif text-row leading-[1.3]">{name}</span>
-          {aside && (
-            <span className="text-label leading-[1.5] text-muted">{aside}</span>
-          )}
-        </li>
-      ))}
-    </ul>
   );
 }

@@ -44,7 +44,7 @@ export default function NewsletterSignup() {
       <h2 className="font-serif text-[26px] leading-[1.2] font-medium">
         The Full Loop
       </h2>
-      <p className="mt-1 font-serif text-[19px] leading-[1.4] text-muted">
+      <p className="mt-1 font-serif text-[19px] leading-[1.4] text-board-muted">
         One email a month on whether learning products work.
       </p>
     </>
@@ -52,9 +52,9 @@ export default function NewsletterSignup() {
 
   if (status === "success") {
     return (
-      <div className="border-t border-rule pt-6">
+      <div>
         {pitch}
-        <p role="status" className="mt-4 text-[16px] font-medium text-maroon">
+        <p role="status" className="mt-4 text-[16px] font-medium text-glow">
           You&apos;re in. Check your inbox to confirm.
         </p>
       </div>
@@ -62,9 +62,9 @@ export default function NewsletterSignup() {
   }
 
   return (
-    <div className="border-t border-rule pt-6">
+    <div>
       {pitch}
-      <form onSubmit={handleSubmit} className="mt-5">
+      <form onSubmit={handleSubmit} className="mt-4 max-w-[440px]">
         <label htmlFor="bd-email" className="sr-only">
           Email address
         </label>
@@ -77,18 +77,18 @@ export default function NewsletterSignup() {
             autoComplete="email"
             placeholder="you@example.com"
             disabled={status === "loading"}
-            className="h-[46px] min-w-0 flex-[1_1_200px] border border-[#8f8873] bg-white px-3.5 text-[16px] text-ink placeholder:text-muted disabled:opacity-60"
+            className="h-[46px] min-w-0 flex-[1_1_200px] border border-mundu bg-mundu px-3.5 text-[16px] text-ink placeholder:text-muted disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={status === "loading"}
-            className="h-[46px] bg-board px-5 text-[16px] text-mundu hover:bg-maroon disabled:opacity-60"
+            className="h-[46px] bg-glow px-5 text-[16px] font-medium text-ink hover:bg-mundu disabled:opacity-60"
           >
             {status === "loading" ? "sending" : "subscribe"}
           </button>
         </div>
         {status === "error" && (
-          <p role="alert" className="mt-3 text-[16px] text-maroon">
+          <p role="alert" className="mt-3 text-[16px] text-glow">
             {message}
           </p>
         )}

@@ -22,7 +22,13 @@ export function monthAndYear(isoDate: string): string {
   }).format(Date.UTC(year, month - 1, 1));
 }
 
-/** The homepage drops an essay's subtitle: "The Full Loop: From..." */
-export function shortTitle(title: string): string {
-  return title.split(":")[0];
+/** "The Full Loop: From Learning..." split at the first colon. */
+export function splitTitle(full: string): { title: string; subtitle: string } {
+  const [title, ...rest] = full.split(":");
+  return { title: title.trim(), subtitle: rest.join(":").trim() };
+}
+
+/** The homepage drops an essay's subtitle. */
+export function shortTitle(full: string): string {
+  return splitTitle(full).title;
 }

@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { drawingYears, joinWithAnd, monthAndYear, shortTitle } from "./room.ts";
+import {
+  drawingYears,
+  joinWithAnd,
+  monthAndYear,
+  shortTitle,
+  splitTitle,
+} from "./room.ts";
 
 test("joinWithAnd reads like a sentence", () => {
   assert.equal(joinWithAnd([]), "");
@@ -27,4 +33,19 @@ test("shortTitle drops the subtitle", () => {
     "The Full Loop"
   );
   assert.equal(shortTitle("Why AI Struggles to Teach"), "Why AI Struggles to Teach");
+});
+
+test("splitTitle keeps everything after the first colon", () => {
+  assert.deepEqual(splitTitle("First Time at Bat: My Founder Story"), {
+    title: "First Time at Bat",
+    subtitle: "My Founder Story",
+  });
+  assert.deepEqual(splitTitle("One: Two: Three"), {
+    title: "One",
+    subtitle: "Two: Three",
+  });
+  assert.deepEqual(splitTitle("Why AI Struggles to Teach"), {
+    title: "Why AI Struggles to Teach",
+    subtitle: "",
+  });
 });

@@ -50,17 +50,22 @@ export default async function Home() {
           <h1 className="font-serif text-[clamp(50px,9.2vw,124px)] leading-[0.98] tracking-[-0.025em]">
             {home.greeting}
           </h1>
+          {home.kicker && (
+            <p className="mt-4 text-ui leading-[1.4] font-medium text-balance sm:mt-7 sm:text-[19px]">
+              {home.kicker}
+            </p>
+          )}
         </div>
         <Room framed={pieces[0]?.image} />
       </section>
 
       <section id="poems" className="bg-maroon text-mundu">
-        <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-12 px-6 py-19">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-9 px-6 py-12 sm:gap-12 sm:py-19">
           {openingPoem && stanza && (
             <div className="max-w-[690px] flex-[1_1_320px] font-serif">
               <Stanza
                 stanza={stanza}
-                className="text-poem-body leading-[1.6]"
+                className="text-[20px] leading-[1.6] sm:text-poem-body"
               />
               <Link
                 href={`/poems/${home.openingPoem}`}
@@ -101,7 +106,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-[52px] gap-y-9 px-6 pt-[84px] pb-[76px]">
+      <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-[52px] gap-y-7 px-6 pt-13 pb-12 sm:pt-[84px] sm:pb-[76px]">
         {home.portrait && (
           <Image
             src={home.portrait}
@@ -109,7 +114,7 @@ export default async function Home() {
             width={480}
             height={720}
             sizes="(min-width: 1200px) 290px, 24vw"
-            className="aspect-[1/1.14] w-[clamp(190px,24vw,290px)] flex-none object-cover object-top"
+            className="aspect-[1/1.14] w-[clamp(160px,24vw,290px)] flex-none object-cover object-top"
             style={{ clipPath: chipShapes.portrait }}
           />
         )}
@@ -121,7 +126,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-13 px-6 pb-[84px] sm:grid-cols-2">
+      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-11 px-6 pb-14 sm:grid-cols-2 sm:pb-[84px]">
         <section id="work" className="scroll-mt-8">
           <ChipHeading shape="a" color="var(--color-board)">
             For work

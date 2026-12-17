@@ -4,7 +4,6 @@ import { DocumentRenderer } from "@keystatic/core/renderer";
 import { reader } from "@/lib/reader";
 import { resolveAnnotations, type Annotation } from "@/lib/annotations";
 import { blockHasAnchor, type DocNode } from "@/lib/essay-body";
-import NewsletterSignup from "@/components/newsletter-signup";
 import { monthAndYear } from "@/lib/room";
 
 export async function generateMetadata({
@@ -15,9 +14,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const entry = await reader.collections.essays.read(slug);
   if (!entry) return {};
+  // Next replaces the layout's openGraph and twitter objects whole, so a
+  // shared essay needs its own or it previews as the homepage.
+  const share = { title: entry.title, description: entry.dek };
   return {
-    title: entry.title,
-    description: entry.dek,
+    ...share,
+    openGraph: {
+      ...share,
+      url: `/essays/${slug}`,
+      siteName: "Prannoy Nambiar",
+      type: "article",
+      publishedTime: entry.date,
+      authors: ["Prannoy Nambiar"],
+    },
+    twitter: { card: "summary_large_image", ...share },
   };
 }
 
@@ -80,10 +90,6 @@ export default async function EssayPage({
             <></>
           </BodyRow>
         )}
-      </div>
-
-      <div className="mt-16 max-w-[640px]">
-        <NewsletterSignup />
       </div>
     </article>
   );
