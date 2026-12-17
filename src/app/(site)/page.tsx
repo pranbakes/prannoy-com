@@ -119,10 +119,14 @@ export default async function Home() {
           />
         )}
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-5 font-serif">
-          <p className="text-[23px] leading-[1.5]">{home.tagline}</p>
-          <p className="text-[clamp(30px,3.6vw,44px)] leading-[1.15] tracking-[-0.01em] text-balance text-maroon">
-            {home.statement}
+          <p className="text-[23px] leading-[1.5] sm:text-[27px] sm:leading-[1.45]">
+            {home.tagline}
           </p>
+          {home.statement && (
+            <p className="text-[clamp(30px,3.6vw,44px)] leading-[1.15] tracking-[-0.01em] text-balance text-maroon">
+              {home.statement}
+            </p>
+          )}
         </div>
       </section>
 
