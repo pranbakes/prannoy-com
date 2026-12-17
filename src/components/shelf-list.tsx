@@ -12,7 +12,7 @@ export default function ShelfList({
   items,
   noun,
 }: {
-  items: { name: string; aside?: string }[];
+  items: { name: string; aside?: string; href?: string | null }[];
   noun: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -22,21 +22,43 @@ export default function ShelfList({
   return (
     <>
       <ul id={id}>
-        {items.map(({ name, aside }, i) => (
-          <li
-            key={name}
-            className={`flex flex-wrap items-baseline gap-x-2.5 border-t border-rule py-[9px] ${
-              !open && i >= SHOWN_ON_PHONES ? "max-md:hidden" : ""
-            }`}
-          >
-            <span className="font-serif text-row leading-[1.3]">{name}</span>
-            {aside && (
-              <span className="text-label leading-[1.5] text-muted">
-                {aside}
+        {items.map(({ name, aside, href }, i) => {
+          const row = "flex flex-wrap items-baseline gap-x-2.5 py-[9px]";
+          const content = (
+            <>
+              <span
+                className={`font-serif text-row leading-[1.3] ${
+                  href
+                    ? "underline decoration-maroon/45 decoration-1 underline-offset-4 group-hover:text-maroon group-hover:decoration-maroon"
+                    : ""
+                }`}
+              >
+                {name}
               </span>
-            )}
-          </li>
-        ))}
+              {aside && (
+                <span className="text-label leading-[1.5] text-muted">
+                  {aside}
+                </span>
+              )}
+            </>
+          );
+          return (
+            <li
+              key={name}
+              className={`border-t border-rule ${
+                !open && i >= SHOWN_ON_PHONES ? "max-md:hidden" : ""
+              }`}
+            >
+              {href ? (
+                <a href={href} className={`group ${row}`}>
+                  {content}
+                </a>
+              ) : (
+                <div className={row}>{content}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {isLong && (
         <button

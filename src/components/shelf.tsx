@@ -54,23 +54,10 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
               )}
               {nowReading.title && (
                 <div>
-                  <p className="mb-3.5 text-[18px] leading-tight font-semibold">
-                    Now, {monthAndYear(shelf.asOf)}
-                  </p>
-                  <div className="flex items-center gap-5 sm:gap-6">
-                    <div
-                      className="flex aspect-square w-[clamp(150px,21vw,250px)] flex-none items-center justify-center bg-board text-center font-serif text-[clamp(23px,2.9vw,35px)] leading-[1.02] tracking-[-0.01em] text-glow"
-                      style={{ clipPath: chipShapes.book }}
-                    >
-                      <span className="block w-[72%]">{nowReading.title}</span>
-                    </div>
-                    <p className="min-w-0 flex-[1_1_130px] text-[16px] leading-[1.45] text-muted">
-                      <span className="block font-semibold text-ink">
-                        Now reading
-                      </span>
-                      by {nowReading.author}
-                    </p>
-                  </div>
+                  <h3 className="mb-3.5 text-[18px] leading-tight font-semibold">
+                    Now reading ({monthAndYear(shelf.asOf)}):
+                  </h3>
+                  <BookChip {...nowReading} />
                 </div>
               )}
             </div>
@@ -85,7 +72,11 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
           </ChipHeading>
           <ShelfList
             noun="books"
-            items={shelf.books.map((b) => ({ name: b.title, aside: b.author }))}
+            items={shelf.books.map((b) => ({
+              name: b.title,
+              aside: b.author,
+              href: b.url,
+            }))}
           />
         </section>
         <section id="mentors" className="scroll-mt-8">
@@ -108,5 +99,46 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
         </section>
       </div>
     </>
+  );
+}
+
+/** The current book: title and author together on one terrazzo chip. */
+function BookChip({
+  title,
+  author,
+  url,
+}: {
+  title: string;
+  author: string;
+  url: string | null;
+}) {
+  const chip = (
+    <span
+      className="flex aspect-square w-[clamp(230px,23vw,280px)] flex-col items-center justify-center gap-2.5 bg-board px-[15%] text-center"
+      style={{ clipPath: chipShapes.book }}
+    >
+      <cite
+        className={`font-serif text-[clamp(30px,3vw,37px)] leading-[1.04] tracking-[-0.01em] text-glow not-italic ${
+          url
+            ? "underline decoration-glow/50 decoration-1 underline-offset-[5px] group-hover:text-mundu group-hover:decoration-mundu"
+            : ""
+        }`}
+      >
+        {title}
+      </cite>
+      {author && (
+        <span className="text-[16px] leading-[1.3] text-mundu">
+          by {author}
+        </span>
+      )}
+    </span>
+  );
+
+  return url ? (
+    <a href={url} className="group block w-fit">
+      {chip}
+    </a>
+  ) : (
+    chip
   );
 }
