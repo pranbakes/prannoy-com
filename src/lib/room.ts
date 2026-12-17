@@ -18,3 +18,10 @@ export function splitTitle(full: string): { title: string; subtitle: string } {
 export function shortTitle(full: string): string {
   return splitTitle(full).title;
 }
+
+/** Newest year first. Undated pieces go last; a tie keeps list order. */
+export function newestFirst<T extends { readonly year: number | null }>(
+  pieces: readonly T[]
+): T[] {
+  return [...pieces].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+}

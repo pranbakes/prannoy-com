@@ -17,7 +17,7 @@ Content lives as markdown/YAML files under `content/`, edited either directly or
 
 - Home: the headline and the line under it, which poem and stanza opens the page, the portrait, the intro and the statement.
 - Projects: the rows under "Work" and "Play". Set the column, the order and the small note.
-- Drawings: the wall. Drag to reorder. The first drawing also hangs in the frame in the room.
+- Drawings: the wall, newest year first. Drag to reorder within a year. The first drawing in the list also hangs in the frame in the room.
 - Shelf: the current book and its date, the receipt poem, the lists of books and mentors, and the Spotify playlist under "Now playing". Books can carry a link.
 - Editor bio: the third-person bio at the bottom of the Poems page.
 - Essays: the ones marked "Featured on homepage" show in the Essays list there. The share image is drawn from the title; upload one only to override it.
