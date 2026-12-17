@@ -189,10 +189,21 @@ export default config({
             itemLabel: (props) => props.fields.name.value || "Mentor",
           }
         ),
-        music: fields.array(fields.text({ label: "Artist" }), {
-          label: "Music I love",
-          itemLabel: (props) => props.value || "Artist",
-        }),
+        songs: fields.array(
+          fields.object({
+            title: fields.text({ label: "Song" }),
+            artist: fields.text({ label: "Artist" }),
+            url: fields.url({
+              label: "Link",
+              description: "The song on Spotify or anywhere else. Optional.",
+              validation: { isRequired: false },
+            }),
+          }),
+          {
+            label: "All-time top songs",
+            itemLabel: (props) => props.fields.title.value || "Song",
+          }
+        ),
       },
     }),
     about: singleton({
@@ -227,7 +238,7 @@ export default config({
         featured: fields.checkbox({
           label: "Featured on homepage",
           description:
-            'List this essay under "For work" on the homepage. Everything else still appears on /essays.',
+            'List this essay under "Essays" on the homepage. Everything else still appears on /essays.',
           defaultValue: false,
         }),
         tags: tags(),
@@ -313,8 +324,8 @@ export default config({
         column: fields.select({
           label: "Homepage column",
           options: [
-            { label: "For work", value: "work" },
-            { label: "For myself", value: "self" },
+            { label: "Work", value: "work" },
+            { label: "Play", value: "self" },
           ],
           defaultValue: "self",
         }),

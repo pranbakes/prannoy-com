@@ -51,7 +51,7 @@ export default function Room({ framed }: { framed?: string | null }) {
           </a>
         </g>
         <g transform="translate(600 312)">
-          <a href="#making" aria-label="Side projects">
+          <a href="#play" aria-label="Side projects">
             <Jar />
             <Label x={0} y={-78}>
               side projects
@@ -77,7 +77,7 @@ export default function Room({ framed }: { framed?: string | null }) {
           </a>
         </g>
         <g transform="translate(884 400)">
-          <a href="#work" aria-label="Essays">
+          <a href="#essays" aria-label="Essays">
             <Newspaper />
           </a>
         </g>

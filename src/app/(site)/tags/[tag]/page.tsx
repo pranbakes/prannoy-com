@@ -92,7 +92,7 @@ export default async function TagPage({
             {matchingProjects.map(({ slug, entry }) => (
               <li key={slug} className="py-3">
                 <Link
-                  href="/#making"
+                  href="/#play"
                   className="font-serif text-row hover:text-maroon"
                 >
                   {entry.title}

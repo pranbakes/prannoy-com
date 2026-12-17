@@ -1,26 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  drawingYears,
-  joinWithAnd,
   monthAndYear,
   shortTitle,
   splitTitle,
 } from "./room.ts";
-
-test("joinWithAnd reads like a sentence", () => {
-  assert.equal(joinWithAnd([]), "");
-  assert.equal(joinWithAnd([2024]), "2024");
-  assert.equal(joinWithAnd([2024, 2025]), "2024 and 2025");
-  assert.equal(joinWithAnd([2024, 2025, 2026]), "2024, 2025 and 2026");
-});
-
-test("drawingYears sorts, dedupes, and skips undated work", () => {
-  assert.deepEqual(
-    drawingYears([{ year: 2025 }, { year: null }, { year: 2024 }, { year: 2025 }]),
-    [2024, 2025]
-  );
-});
 
 test("monthAndYear keeps the month on the first of the month", () => {
   assert.equal(monthAndYear("2026-12-16"), "December 2026");

@@ -90,11 +90,15 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
         </section>
         <section id="music" className="scroll-mt-8">
           <ChipHeading shape="c" color="var(--color-strat)">
-            Music I love
+            All-time top songs
           </ChipHeading>
           <ShelfList
-            noun="artists"
-            items={shelf.music.map((name) => ({ name }))}
+            noun="songs"
+            items={shelf.songs.map((s) => ({
+              name: s.title,
+              aside: s.artist,
+              href: s.url,
+            }))}
           />
         </section>
       </div>

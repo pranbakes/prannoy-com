@@ -59,14 +59,34 @@ mentors:
     role: poet
   - name: Rumi
     role: poet
-music:
-  - Pat Metheny
-  - Fabiano do Nascimento
-  - Julian Lage
-  - Masayoshi Takanaka
-  - Derek Gripper
-  - Wes Montgomery
-  - Bibio
-  - Johnny Marr
-  - Joe Pass
-  - George Benson
+songs:
+  - title: Town & Country
+    artist: Bibio
+    url: https://open.spotify.com/track/1nO357XsHkXI63l6Sn2dJd
+  - title: Off the Ground
+    artist: Anderson .Paak
+    url: https://open.spotify.com/track/2HsadrpAUp28eDIOhR2hPC
+  - title: Since I Left You
+    artist: The Avalanches
+    url: https://open.spotify.com/track/516V4vS25xnGdVgkBWO6Wf
+  - title: Slide
+    artist: Calvin Harris, Frank Ocean and Migos
+    url: https://open.spotify.com/track/6gpcs5eMhJwax4mIfKDYQk
+  - title: Águas de Março
+    artist: Antônio Carlos Jobim and Elis Regina
+    url: https://open.spotify.com/track/1CFpxBiLtcnBVIbnmAJCBk
+  - title: Summer
+    artist: Paris Jones, B.A Scott and April Kelly
+    url: https://open.spotify.com/track/5rfvovWBd35hYqk6rWLIrr
+  - title: Come to L.A.
+    artist: Pretty Sister
+    url: https://open.spotify.com/track/6WF2RtSFkk32uPBiDrEPBU
+  - title: Back Pocket
+    artist: Vulfpeck
+    url: https://open.spotify.com/track/1DrlLvlYd1FIjNavRm6NdX
+  - title: Lazy Lover
+    artist: Lonely Benson
+    url: https://open.spotify.com/track/1pgehWWeoCIVKSoxmErUfo
+  - title: Sweet Things
+    artist: Mocky
+    url: https://open.spotify.com/track/2UbNvvm4MwrgAR43GhNABC

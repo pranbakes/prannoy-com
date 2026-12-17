@@ -73,7 +73,7 @@ const nextConfig: NextConfig = {
       // The homepage covers both of these now. Temporary redirects, so
       // either page can come back without browsers remembering the move.
       { source: "/about", destination: "/", permanent: false },
-      { source: "/projects", destination: "/#making", permanent: false },
+      { source: "/projects", destination: "/#play", permanent: false },
       ...MIGRATED_ESSAY_SLUGS.map((slug) => ({
         source: `/${slug}`,
         destination: `/essays/${slug}`,
