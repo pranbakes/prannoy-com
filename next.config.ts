@@ -51,8 +51,16 @@ const nextConfig: NextConfig = {
   // get deployed without content/ bundled in, while statically-prerendered
   // routes like the homepage look fine since they run during `next build`
   // with the full repo checkout available.
+  //
+  // The essay share image has the same problem: it reads a font, two brand
+  // images, and any image uploaded to replace it.
   outputFileTracingIncludes: {
-    "/**": ["./content/**"],
+    "/**": [
+      "./content/**",
+      "./src/fonts/EBGaramond-Medium.woff",
+      "./public/images/brand/**",
+      "./public/images/essays/**",
+    ],
   },
   async redirects() {
     return [
