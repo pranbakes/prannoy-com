@@ -4,27 +4,27 @@ Personal site for Prannoy Nambiar. Next.js (App Router), Tailwind, Keystatic. Co
 
 ## Voice
 
-Every word on this site should read like Prannoy wrote it, because he did or he signed off on it. When you write or edit copy (titles, deks, the homepage, the About page, project blurbs, page metadata, essay prose), write in his voice and keep AI-writing markers out.
+Every word on this site should read like Prannoy wrote it, because he did or he signed off on it. When you write or edit copy (titles, deks, the homepage, project blurbs, the editor bio, page metadata, essay prose), write in his voice and keep AI-writing markers out.
 
 ### What his voice sounds like
 
 These lines are from the site. Match their texture, don't copy them. If you change one of them on the site, update it here too.
 
-- "Now I lead product on an AI tutor, and I still build the prototype when that is faster than describing it." (About)
-- "A teacher earns it in the first two weeks or spends the rest of the year chasing it." (About)
-- "I angel invest in education and healthcare, usually early, usually in founders attempting something I could not pull off myself." (About)
-- "I built it out of my own struggle to learn the guitar rather than just own one." (Projects, Fretlore)
+- "I hold the poems to the same standard as the products." (Home, intro)
+- "A stranger spends time on this, and something should be different at the end." (Home, statement)
+- "Usually early, usually in founders attempting something I could not pull off myself." (Home, Angel investing)
+- "Poems written on the backs of receipts, wherever I happen to be." (Home, Poetry on Receipts)
 - "The writing was strong. The understanding behind it often wasn't there." (Proof of Learning After AI)
 
 What those have in common:
 
 - First person, active voice, a named actor doing a plain verb.
 - A long sentence, then a short one. Vary length on purpose.
-- Concrete nouns and real numbers over adjectives: "80,000 downloads," "close to $1M in annual recurring revenue." Numbers must match what the essays say.
-- Range gets shown, not asserted. "I still build the prototype" instead of "deeply technical."
+- Concrete nouns and real numbers over adjectives: "80,000 downloads," "close to $1M ARR." Numbers must match what the essays say.
+- Range gets shown, not asserted. "I hold the poems to the same standard as the products" instead of "multidisciplinary."
 - Self-deprecation lives in a clause ("something I could not pull off myself"), not a punchline.
 - Opinions stated as opinions, then supported. No hedging, no throat-clearing.
-- Match the contractions of the page you're editing. The home and About copy is uncontracted ("do not," "cannot"); the essays use contractions.
+- Match the contractions of the page you're editing. The homepage is uncontracted after "I’m Prannoy" ("could not," "do not"); the essays use contractions.
 
 ### Patterns the November rewrite removed
 
@@ -47,14 +47,16 @@ The full list lives in `scripts/voice/rules.ts` and is enforced automatically. T
 - No "**Term**: explanation" bullet lists.
 - Don't label significance ("significantly," "importantly," "crucially"). Show it.
 - Don't open with a sweeping statement about the world. Don't close with a summary or an inspirational line. Start and end on substance.
-- The About page stays in first person. No "you" in the bio.
-- Don't name Coursera anywhere in the site's own copy (home, About, projects, metadata).
+- The homepage intro stays in first person. No "you" in it. The editor bio on the Poems page is the one third-person exception.
+- Don't name Coursera anywhere in the site's own copy (home, projects, the editor bio, metadata).
 - Every study an essay cites names the researcher and links to the source.
 - Headlines (titles, deks, the homepage kicker, greeting and tagline, essay section headings, page titles) get zero tolerance: a warning anywhere else is an error there.
 
 ### Poems
 
 Don't touch poems for voice or style unless Prannoy asks. The linter skips `content/poems/` on purpose.
+
+Never reword, trim, or repunctuate his poem lines where the site quotes them either. That covers the homepage headline (`greeting`, from "The Rocking Chair") and the receipt poem's `quote` and `transcript` in `content/shelf/index.yaml`. If a line looks wrong, ask him.
 
 ### The check runs itself
 
