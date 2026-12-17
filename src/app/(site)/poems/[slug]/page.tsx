@@ -1,12 +1,9 @@
-import { Fragment } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Stanza from "@/components/stanza";
+import type { PoemStanza } from "@/lib/poem-body";
 import { reader } from "@/lib/reader";
-import {
-  splitStanzaIntoLines,
-  type PoemInlineNode,
-  type PoemStanza,
-} from "@/lib/poem-body";
 
 export async function generateMetadata({
   params,
@@ -17,22 +14,6 @@ export async function generateMetadata({
   const entry = await reader.collections.poems.read(slug);
   if (!entry) return {};
   return { title: entry.title };
-}
-
-function renderInline(nodes: PoemInlineNode[]) {
-  return nodes.map((node, i) => {
-    const text = node.text ?? "";
-    if (node.bold && node.italic) {
-      return (
-        <strong key={i}>
-          <em>{text}</em>
-        </strong>
-      );
-    }
-    if (node.bold) return <strong key={i}>{text}</strong>;
-    if (node.italic) return <em key={i}>{text}</em>;
-    return <Fragment key={i}>{text}</Fragment>;
-  });
 }
 
 export default async function PoemPage({
@@ -47,42 +28,48 @@ export default async function PoemPage({
   if (!entry) notFound();
 
   const stanzas = entry.body as unknown as PoemStanza[];
+  const { journal, year, url } = entry.provenance;
 
   return (
-    <article className="mx-auto max-w-[440px] px-6 py-16">
-      <h1 className="font-serif text-essay-h1 font-medium">{entry.title}</h1>
-      <p className="mt-2 font-hand text-pen">{entry.date}</p>
+    <article className="poem-room bg-maroon text-mundu">
+      <div className="mx-auto max-w-[760px] px-6 pt-16 pb-21">
+        <h1 className="font-serif text-[clamp(36px,5vw,54px)] leading-[1.06] tracking-[-0.015em]">
+          {entry.title}
+        </h1>
 
-      <div className="mt-10 font-serif text-[18px] leading-relaxed sm:text-poem-body">
-        {stanzas.map((stanza, si) => (
-          <Fragment key={si}>
-            {si > 0 && (
-              <div className="whitespace-pre-wrap pl-4 indent-[-1em]">
-                {" "}
-              </div>
-            )}
-            {splitStanzaIntoLines(stanza.children).map((line, li) => (
-              <div key={li} className="whitespace-pre-wrap pl-4 indent-[-1em]">
-                {renderInline(line)}
-              </div>
-            ))}
-          </Fragment>
-        ))}
-      </div>
+        <div className="mt-11 flex flex-col gap-[1.6em] font-serif text-[20px] leading-[1.6] sm:text-poem-body">
+          {stanzas.map((stanza, i) => (
+            <Stanza key={i} stanza={stanza} />
+          ))}
+        </div>
 
-      {entry.provenance?.journal && (
-        <p className="mt-10 font-hand text-pen">
-          originally published in{" "}
-          {entry.provenance.url ? (
-            <a href={entry.provenance.url} className="underline">
-              {entry.provenance.journal}
-            </a>
+        <p className="mt-13 border-t border-maroon-rule pt-4 text-[16px] leading-[1.6] text-maroon-muted">
+          {journal ? (
+            <>
+              First published in{" "}
+              {url ? (
+                <a
+                  href={url}
+                  className="text-glow underline underline-offset-[3px] hover:text-mundu"
+                >
+                  {journal}
+                </a>
+              ) : (
+                journal
+              )}
+              {year && `, ${year}`}
+            </>
           ) : (
-            entry.provenance.journal
+            entry.date.slice(0, 4)
           )}
-          {entry.provenance.year && `, ${entry.provenance.year}`}
         </p>
-      )}
+        <Link
+          href="/poems"
+          className="mt-4 inline-block py-2 text-[16px] text-glow underline underline-offset-[3px] hover:text-mundu"
+        >
+          More poems
+        </Link>
+      </div>
     </article>
   );
 }

@@ -2,8 +2,7 @@ import type { NextConfig } from "next";
 
 // Ghost served posts/pages at the domain root (prannoy.com/<slug>); the new
 // site nests them under /essays/<slug>. These preserve old links (and SEO
-// value) across the DNS cutover from Ghost. "about" isn't here because it
-// already matches the new site's own /about page with no redirect needed.
+// value) across the DNS cutover from Ghost.
 
 // Slugs that were migrated into content/essays/ with the same slug — these
 // go straight to their new home instead of the generic essays index.
@@ -63,6 +62,10 @@ const nextConfig: NextConfig = {
         destination: "/keystatic/:path*",
         permanent: false,
       },
+      // The homepage covers both of these now. Temporary redirects, so
+      // either page can come back without browsers remembering the move.
+      { source: "/about", destination: "/", permanent: false },
+      { source: "/projects", destination: "/#making", permanent: false },
       ...MIGRATED_ESSAY_SLUGS.map((slug) => ({
         source: `/${slug}`,
         destination: `/essays/${slug}`,

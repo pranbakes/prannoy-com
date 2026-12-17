@@ -1,23 +1,25 @@
 import Link from "next/link";
 
 const links = [
-  { href: "/essays", label: "essays" },
-  { href: "/projects", label: "projects" },
   { href: "/poems", label: "poems" },
-  { href: "/about", label: "about" },
+  { href: "/essays", label: "essays" },
+  { href: "/#drawings", label: "drawings" },
 ];
 
 export default function Nav() {
   return (
-    <header className="bg-board text-paper">
-      <nav className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4">
-        <Link href="/" className="font-serif text-lg">
+    <header className="bg-glow">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-3 px-6 py-3.5 text-ui leading-[44px] font-medium"
+      >
+        <Link href="/" className="font-semibold hover:text-maroon">
           Prannoy Nambiar
         </Link>
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm sm:gap-6">
+        <ul className="flex gap-[18px]">
           {links.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="transition-colors hover:text-pen-board">
+              <Link href={link.href} className="block hover:text-maroon">
                 {link.label}
               </Link>
             </li>

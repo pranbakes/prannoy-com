@@ -41,60 +41,57 @@ export default function NewsletterSignup() {
 
   const pitch = (
     <>
-      <p className="font-serif text-list-title font-medium">The Full Loop</p>
-      <p className="mt-1 max-w-[60ch] text-sm text-muted">
-        One email a month on building things people learn from, and how we
-        would know if they worked.
+      <h2 className="font-serif text-[26px] leading-[1.2] font-medium">
+        The Full Loop
+      </h2>
+      <p className="mt-1 font-serif text-[19px] leading-[1.4] text-muted">
+        One email a month on whether learning products work.
       </p>
     </>
   );
 
   if (status === "success") {
     return (
-      <div className="border-t border-dashed border-rule pt-6">
+      <div className="border-t border-rule pt-6">
         {pitch}
-        <p className="mt-4 font-hand text-lg text-pen">
-          you&apos;re in. check your inbox to confirm
+        <p role="status" className="mt-4 text-[16px] font-medium text-maroon">
+          You&apos;re in. Check your inbox to confirm.
         </p>
       </div>
     );
   }
 
   return (
-    <div className="border-t border-dashed border-rule pt-6">
+    <div className="border-t border-rule pt-6">
       {pitch}
-      <form
-        onSubmit={handleSubmit}
-        className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center"
-      >
-        <label htmlFor="bd-email" className="font-hand text-lg text-pen">
-          get it by email
+      <form onSubmit={handleSubmit} className="mt-5">
+        <label htmlFor="bd-email" className="sr-only">
+          Email address
         </label>
-        <div className="flex flex-1 flex-col gap-2 sm:flex-row">
-          <div className="flex flex-1 gap-2">
-            <input
-              id="bd-email"
-              type="email"
-              name="email"
-              required
-              placeholder="you@example.com"
-              disabled={status === "loading"}
-              className="flex-1 border border-rule bg-card px-3 py-2 font-sans text-sm text-ink placeholder:text-muted disabled:opacity-60"
-            />
-            <button
-              type="submit"
-              disabled={status === "loading"}
-              className="border border-ink px-4 py-2 font-sans text-sm transition-colors hover:bg-ink hover:text-paper disabled:opacity-60"
-            >
-              {status === "loading" ? "…" : "subscribe"}
-            </button>
-          </div>
-          {status === "error" && (
-            <p className="font-hand text-pen sm:ml-2 sm:self-center">
-              {message}
-            </p>
-          )}
+        <div className="flex flex-wrap gap-2">
+          <input
+            id="bd-email"
+            type="email"
+            name="email"
+            required
+            autoComplete="email"
+            placeholder="you@example.com"
+            disabled={status === "loading"}
+            className="h-[46px] min-w-0 flex-[1_1_200px] border border-[#8f8873] bg-white px-3.5 text-[16px] text-ink placeholder:text-muted disabled:opacity-60"
+          />
+          <button
+            type="submit"
+            disabled={status === "loading"}
+            className="h-[46px] bg-board px-5 text-[16px] text-mundu hover:bg-maroon disabled:opacity-60"
+          >
+            {status === "loading" ? "sending" : "subscribe"}
+          </button>
         </div>
+        {status === "error" && (
+          <p role="alert" className="mt-3 text-[16px] text-maroon">
+            {message}
+          </p>
+        )}
       </form>
     </div>
   );

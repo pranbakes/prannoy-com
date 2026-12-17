@@ -23,18 +23,18 @@ export default async function TagsIndex() {
   const tags = [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
-      <h1 className="font-serif text-page-h1 font-medium">Tags</h1>
+    <div className="mx-auto max-w-[1120px] px-6 pt-16 pb-21">
+      <h1 className="font-serif text-[clamp(44px,6vw,76px)] leading-none tracking-[-0.02em]">Tags</h1>
       <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
         {tags.map(([tag, count]) => (
           <li key={tag}>
             <Link
               href={`/tags/${encodeURIComponent(tag)}`}
-              className="font-serif text-list-title"
+              className="font-serif text-row hover:text-maroon"
             >
               {tag}
             </Link>
-            <span className="ml-1 font-hand text-pen">{count}</span>
+            <span className="ml-1 text-label text-muted">{count}</span>
           </li>
         ))}
         {tags.length === 0 && (

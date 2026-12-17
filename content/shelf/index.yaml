@@ -1,0 +1,60 @@
+asOf: 2026-12-16
+nowReading:
+  title: Heart of Darkness
+  author: Joseph Conrad
+receipt:
+  image: /images/shelf/receipt.jpg
+  place: Monkey Bar, New York
+  quote: |-
+    Close the box with me inside all these objects
+    So I can somehow get back to myself.
+  transcript: >-
+    Place me in a box of nostalgia so I can be among the sweet pangs of
+    yearning. The delicious pain of a song that healed me from despair. A bite
+    that softened my resistance to some truth. Close the box with me inside all
+    these objects so I can somehow get back to myself.
+books:
+  - title: East of Eden
+    author: John Steinbeck
+  - title: Zen and the Art of Motorcycle Maintenance
+    author: Robert M. Pirsig
+  - title: Midnight’s Children
+    author: Salman Rushdie
+  - title: Cutting for Stone
+    author: Abraham Verghese
+  - title: Lonesome Dove
+    author: Larry McMurtry
+  - title: The God of Small Things
+    author: Arundhati Roy
+  - title: Small Things Like These
+    author: Claire Keegan
+  - title: Siddhartha
+    author: Hermann Hesse
+  - title: When Things Fall Apart
+    author: Pema Chödrön
+  - title: A General Theory of Love
+    author: Thomas Lewis, Fari Amini and Richard Lannon
+  - title: "Vedanta Treatise: The Eternities"
+    author: A. Parthasarathy
+mentors:
+  - name: Wassily Kandinsky
+    role: painter
+  - name: Salman Rushdie
+    role: novelist
+  - name: Agha Shahid Ali
+    role: poet
+  - name: T. S. Eliot
+    role: poet
+  - name: Rumi
+    role: poet
+music:
+  - Pat Metheny
+  - Fabiano do Nascimento
+  - Julian Lage
+  - Masayoshi Takanaka
+  - Derek Gripper
+  - Wes Montgomery
+  - Bibio
+  - Johnny Marr
+  - Joe Pass
+  - George Benson

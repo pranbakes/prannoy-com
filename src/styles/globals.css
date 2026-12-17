@@ -1,49 +1,76 @@
 @import "tailwindcss";
 
+/* Colors come from the poems, plus one guitar and one chalkboard.
+   glow, maroon, walnut, mundu: "The Rocking Chair".
+   pop, blue: "Venalkalam: Bugs and Bullies" (blue is matched to the marker
+   in the drawings). strat: the guitar. board: kept from the 2026 site. */
 @theme {
+  --color-glow: #f2b33d;
+  --color-maroon: #7a1f2e;
+  --color-walnut: #5e3a22;
+  --color-mundu: #f8f5ec;
+  --color-pop: #d93a2b;
+  --color-blue: #1f5fae;
+  --color-strat: #a8cdb4;
   --color-board: #1e2b24;
-  --color-paper: #edeae0;
-  --color-paper-dark: #e3dfcf;
-  --color-card: #f5f2e8;
-  --color-pen: #a74238;
-  --color-pen-board: #ce766d;
-  --color-rule: #c9c3b0;
-  --color-muted: #676256;
-  --color-muted-board: #8c968f;
-  --color-ink: #2a2a28;
+  --color-ink: #2a1512;
 
-  --font-serif: var(--font-eb-garamond);
-  --font-sans: var(--font-inter);
-  --font-hand: var(--font-caveat);
+  --color-muted: #6b5a50;
+  --color-rule: #ddd5c2;
+  --color-maroon-rule: #a8566a;
+  --color-maroon-muted: #e9c9cc;
+  --color-board-muted: #a3aca5;
 
-  --text-hero: 36px;
-  --text-page-h1: 26px;
-  --text-essay-h1: 30px;
-  --text-essay-body: 14.5px;
-  --text-poem-body: 22px;
-  --text-list-title: 19px;
+  --font-serif: var(--font-eb-garamond), Georgia, serif;
+  --font-sans: var(--font-anek-latin), system-ui, sans-serif;
+
+  --text-label: 14px;
+  --text-ui: 17px;
+  --text-row: 21px;
+  --text-essay-body: 20px;
+  --text-poem-body: 23.5px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-mundu);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
-/* Focus. The ring has to clear 3:1 against whatever surface it sits on, so
-   it switches inside the dark board sections. On paper, pen is 5.01:1 and
-   pen-board only 2.71:1; on board those invert to 2.44:1 and 4.51:1. */
-:root {
-  --focus-ring: var(--color-pen);
+::selection {
+  background: var(--color-glow);
+  color: var(--color-ink);
 }
 
+/* The floor. Every section that uses it keeps its text on a solid panel. */
+.terrazzo {
+  background-color: var(--color-mundu);
+  background-image: url("/images/brand/terrazzo.svg");
+  background-size: 480px 300px;
+}
+
+/* Focus. The ring has to clear 3:1 against whatever surface it sits on:
+   maroon on mundu is 9.3:1, ink on glow 9.3:1, glow on maroon 5.5:1. */
+:root {
+  --focus-ring: var(--color-maroon);
+}
+
+.bg-glow {
+  --focus-ring: var(--color-ink);
+}
+
+.bg-maroon,
 .bg-board {
-  --focus-ring: var(--color-pen-board);
+  --focus-ring: var(--color-glow);
 }
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Even line lengths on short headings. Browsers stop balancing past a few
@@ -62,4 +89,30 @@ li,
 figcaption,
 blockquote {
   text-wrap: pretty;
+}
+
+/* The chair rocks. The origin is where the near rocker meets the floor. */
+.rock {
+  transform-box: view-box;
+  transform-origin: 800px 404px;
+  animation: rock 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes rock {
+  from {
+    transform: rotate(-1.8deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rock {
+    animation: none;
+  }
 }

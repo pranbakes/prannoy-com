@@ -41,7 +41,7 @@ export default async function Image({
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
-          backgroundColor: "#1E2B24",
+          backgroundColor: "#1e2b24",
           padding: "80px",
         }}
       >
@@ -50,7 +50,7 @@ export default async function Image({
             fontFamily: "EB Garamond",
             fontSize: 64,
             fontWeight: 500,
-            color: "#EDEAE0",
+            color: "#f8f5ec",
             lineHeight: 1.2,
             maxWidth: 1000,
           }}
@@ -61,7 +61,7 @@ export default async function Image({
           style={{
             marginTop: 32,
             fontSize: 28,
-            color: "#8C968F",
+            color: "#f2b33d",
           }}
         >
           prannoy.com

@@ -1,204 +1,227 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { ChipHeading, chipShapes } from "@/components/chip";
+import Drawings from "@/components/drawings";
+import Room from "@/components/room";
+import Shelf from "@/components/shelf";
+import Stanza from "@/components/stanza";
+import type { PoemStanza } from "@/lib/poem-body";
 import { reader } from "@/lib/reader";
-import { Circle } from "@/components/red-pen";
-import NewsletterSignup from "@/components/newsletter-signup";
+import { drawingYears, joinWithAnd, shortTitle } from "@/lib/room";
 
-const statusLabel: Record<string, string> = {
-  live: "live",
-  "in-progress": "in progress",
-  acquired: "acquired",
-};
+export default async function Home() {
+  const [home, essays, poems, projects, drawings, shelf] = await Promise.all([
+    reader.singletons.home.readOrThrow(),
+    reader.collections.essays.all(),
+    reader.collections.poems.all(),
+    reader.collections.projects.all(),
+    reader.singletons.drawings.read(),
+    reader.singletons.shelf.read(),
+  ]);
 
-const statusOrder: Record<string, number> = {
-  live: 0,
-  "in-progress": 1,
-  acquired: 2,
-};
+  const openingPoem = home.openingPoem
+    ? await reader.collections.poems.read(home.openingPoem, {
+        resolveLinkedFiles: true,
+      })
+    : null;
+  const stanzas = (openingPoem?.body ?? []) as unknown as PoemStanza[];
+  const stanza = stanzas[home.openingStanza - 1] ?? stanzas[0];
 
-function renderGreeting(greeting: string, circledWord: string) {
-  const idx = circledWord ? greeting.indexOf(circledWord) : -1;
-  if (idx === -1) return greeting;
+  const newestFirst = <T extends { entry: { date: string } }>(items: T[]) =>
+    [...items].sort((a, b) => (a.entry.date < b.entry.date ? 1 : -1));
+  const featuredEssays = newestFirst(essays).filter((e) => e.entry.featured);
+  const otherPoems = newestFirst(poems).filter(
+    (p) => p.slug !== home.openingPoem
+  );
+  const inColumn = (column: "work" | "self") =>
+    projects
+      .filter(
+        ({ entry }) => entry.column === column && entry.status !== "archived"
+      )
+      .sort((a, b) => (a.entry.order ?? 99) - (b.entry.order ?? 99));
+
+  const pieces = drawings?.items ?? [];
+  const years = joinWithAnd(drawingYears(pieces));
+
   return (
     <>
-      {greeting.slice(0, idx)}
-      <Circle>{circledWord}</Circle>
-      {greeting.slice(idx + circledWord.length)}
+      <section className="bg-glow">
+        <div className="mx-auto max-w-[1120px] px-6 pt-8 pb-1.5 text-center">
+          <h1 className="font-serif text-[clamp(50px,9.2vw,124px)] leading-[0.98] tracking-[-0.025em]">
+            {home.greeting}
+          </h1>
+        </div>
+        <Room framed={pieces[0]?.image} />
+      </section>
+
+      <section id="poems" className="bg-maroon text-mundu">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-12 px-6 py-19">
+          {openingPoem && stanza && (
+            <div className="max-w-[690px] flex-[1_1_320px] font-serif">
+              <Stanza
+                stanza={stanza}
+                className="text-poem-body leading-[1.6]"
+              />
+              <Link
+                href={`/poems/${home.openingPoem}`}
+                className="mt-5 inline-block py-2 font-sans text-ui font-medium text-glow underline underline-offset-[5px] hover:text-mundu"
+              >
+                {[
+                  openingPoem.title,
+                  openingPoem.provenance.journal,
+                  openingPoem.provenance.year,
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+              </Link>
+            </div>
+          )}
+          <div className="min-w-0 flex-[0_1_320px]">
+            <h2 className="mb-3 text-[20px] font-semibold">More poems</h2>
+            <ul>
+              {otherPoems.map(({ slug, entry }) => (
+                <li key={slug} className="border-t border-maroon-rule">
+                  <Link
+                    href={`/poems/${slug}`}
+                    className="group block py-3 font-serif text-[20px] leading-[1.35]"
+                  >
+                    <span className="group-hover:text-glow">{entry.title}</span>
+                    {entry.provenance.journal && (
+                      <span className="block font-sans text-label leading-[1.7] text-maroon-muted">
+                        {[entry.provenance.journal, entry.provenance.year]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-[52px] gap-y-9 px-6 pt-[84px] pb-[76px]">
+        {home.portrait && (
+          <Image
+            src={home.portrait}
+            alt="Prannoy Nambiar"
+            width={480}
+            height={720}
+            sizes="(min-width: 1200px) 290px, 24vw"
+            className="aspect-[1/1.14] w-[clamp(190px,24vw,290px)] flex-none object-cover object-top"
+            style={{ clipPath: chipShapes.portrait }}
+          />
+        )}
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-5 font-serif">
+          <p className="text-[23px] leading-[1.5]">{home.tagline}</p>
+          <p className="text-[clamp(30px,3.6vw,44px)] leading-[1.15] tracking-[-0.01em] text-balance text-maroon">
+            {home.statement}
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-13 px-6 pb-[84px] sm:grid-cols-2">
+        <section id="work" className="scroll-mt-8">
+          <ChipHeading shape="a" color="var(--color-board)">
+            For work
+          </ChipHeading>
+          <ul>
+            {featuredEssays.map(({ slug, entry }) => (
+              <Row
+                key={slug}
+                href={`/essays/${slug}`}
+                title={shortTitle(entry.title)}
+                note={`Essay, ${entry.date.slice(0, 4)}`}
+              />
+            ))}
+            {inColumn("work").map(({ slug, entry }) => (
+              <Row
+                key={slug}
+                href={entry.url}
+                title={entry.title}
+                note={entry.note}
+                description={entry.description}
+              />
+            ))}
+          </ul>
+        </section>
+        <section id="making" className="scroll-mt-8">
+          <ChipHeading shape="b" color="var(--color-blue)">
+            For myself
+          </ChipHeading>
+          <ul>
+            {inColumn("self").map(({ slug, entry }) => (
+              <Row
+                key={slug}
+                href={entry.url}
+                title={entry.title}
+                note={entry.note}
+                description={entry.description}
+              />
+            ))}
+            {pieces.length > 0 && (
+              <Row
+                href="#drawings"
+                title="Drawings"
+                note={["Marker, pen and watercolor", years]
+                  .filter(Boolean)
+                  .join(", ")}
+              />
+            )}
+          </ul>
+        </section>
+      </div>
+
+      {pieces.length > 0 && <Drawings pieces={pieces} />}
+      {shelf && <Shelf shelf={shelf} />}
     </>
   );
 }
 
-export default async function Home() {
-  const [essays, projects, home, about] = await Promise.all([
-    reader.collections.essays.all(),
-    reader.collections.projects.all(),
-    reader.singletons.home.read(),
-    reader.singletons.about.read(),
-  ]);
-
-  // The homepage makes one promise, so it only lists essays marked
-  // "Featured on homepage" in Keystatic. Everything else lives on /essays.
-  // If nothing is featured yet, fall back to the newest three so the
-  // section never renders empty.
-  const byDate = [...essays].sort((a, b) =>
-    a.entry.date < b.entry.date ? 1 : -1
+function Row({
+  href,
+  title,
+  note,
+  description,
+}: {
+  href?: string;
+  title: string;
+  note?: string;
+  description?: string;
+}) {
+  const body = (
+    <>
+      <span className="block font-serif text-row leading-[1.25] font-medium group-hover:text-maroon">
+        {title}
+      </span>
+      {note && (
+        <span className="block text-label leading-[1.6] text-muted">
+          {note}
+        </span>
+      )}
+      {description && (
+        <span className="block font-serif text-[17px] leading-[1.4] text-muted">
+          {description}
+        </span>
+      )}
+    </>
   );
-  const featured = byDate.filter(({ entry }) => entry.featured);
-  const homeEssays = featured.length > 0 ? featured : byDate.slice(0, 3);
-
-  // Same ordering rule as /projects: live work leads, archived never shows.
-  const homeProjects = projects
-    .filter(({ entry }) => entry.status !== "archived")
-    .sort(
-      (a, b) =>
-        (statusOrder[a.entry.status] ?? 9) - (statusOrder[b.entry.status] ?? 9)
-    )
-    .slice(0, 2);
+  const className = "group block py-[11px]";
 
   return (
-    <div>
-      <section className="bg-board py-20 text-paper">
-        <div className="mx-auto flex max-w-4xl flex-col-reverse items-start gap-10 px-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-[34rem]">
-            {home?.kicker && (
-              <p className="font-sans text-xs uppercase tracking-[0.18em] text-muted-board">
-                {home.kicker}
-              </p>
-            )}
-            <h1 className="mt-4 font-serif text-hero font-medium">
-              {home
-                ? renderGreeting(home.greeting, home.circledWord)
-                : "I build platforms where people learn and earn."}
-            </h1>
-            {home?.tagline && (
-              <p className="mt-5 max-w-[52ch] font-sans text-sm leading-relaxed text-muted-board">
-                {home.tagline}
-              </p>
-            )}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/essays"
-                className="border border-paper px-4 py-2 font-sans text-sm transition-colors hover:bg-paper hover:text-board"
-              >
-                Read the essays
-              </Link>
-              <Link
-                href="/projects"
-                className="border border-muted-board px-4 py-2 font-sans text-sm text-muted-board transition-colors hover:border-paper hover:text-paper"
-              >
-                See what I&apos;ve built
-              </Link>
-            </div>
-          </div>
-
-          <div className="rotate-2 bg-card p-2 shadow-sm">
-            <Image
-              src={about?.portrait ?? "/prannoy.png"}
-              alt="Prannoy Nambiar"
-              width={480}
-              height={720}
-              priority
-              className="h-44 w-36 object-cover object-top sm:h-56 sm:w-44"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-paper py-16">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="font-serif text-page-h1 font-medium">Start here</h2>
-          <ul className="mt-6 divide-y divide-dashed divide-rule">
-            {homeEssays.map(({ slug, entry }) => (
-              <li key={slug} className="py-4">
-                <Link href={`/essays/${slug}`} className="flex gap-4">
-                  {entry.thumbnail ? (
-                    <Image
-                      src={entry.thumbnail}
-                      alt=""
-                      width={64}
-                      height={64}
-                      className="h-16 w-16 flex-shrink-0 object-cover"
-                    />
-                  ) : (
-                    <div className="h-16 w-16 flex-shrink-0 bg-card" />
-                  )}
-                  <div>
-                    <p className="font-serif text-list-title">{entry.title}</p>
-                    <p className="mt-1 text-sm text-muted">{entry.dek}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-            {homeEssays.length === 0 && (
-              <li className="py-4 text-sm text-muted">
-                No essays published yet.
-              </li>
-            )}
-          </ul>
-          <Link
-            href="/essays"
-            className="mt-4 inline-block font-hand text-lg text-pen transition-colors hover:text-ink"
-          >
-            all essays →
-          </Link>
-        </div>
-      </section>
-
-      {homeProjects.length > 0 && (
-        <section className="bg-paper-dark py-16">
-          <div className="mx-auto max-w-4xl px-6">
-            <h2 className="font-serif text-page-h1 font-medium">
-              What I&apos;ve built
-            </h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {homeProjects.map(({ slug, entry }) => (
-                <div key={slug} className="bg-card p-5 shadow-sm">
-                  <div className="flex items-baseline justify-between gap-3">
-                    {entry.url ? (
-                      <a
-                        href={entry.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-serif text-list-title transition-colors hover:text-pen"
-                      >
-                        {entry.title}
-                      </a>
-                    ) : (
-                      <p className="font-serif text-list-title">
-                        {entry.title}
-                      </p>
-                    )}
-                    <span className="font-hand text-pen">
-                      {statusLabel[entry.status]}
-                    </span>
-                  </div>
-                  <p className="mt-2 line-clamp-4 text-sm text-muted">
-                    {entry.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <Link
-              href="/projects"
-              className="mt-4 inline-block font-hand text-lg text-pen transition-colors hover:text-ink"
-            >
-              all projects →
-            </Link>
-          </div>
-        </section>
+    <li className="border-t border-rule">
+      {!href ? (
+        <div className="py-[11px]">{body}</div>
+      ) : href.startsWith("/") ? (
+        <Link href={href} className={className}>
+          {body}
+        </Link>
+      ) : (
+        <a href={href} className={className}>
+          {body}
+        </a>
       )}
-
-      <section className="bg-paper py-16">
-        <div className="mx-auto max-w-4xl px-6">
-          <NewsletterSignup />
-          <Link
-            href="/poems"
-            className="mt-10 inline-block font-serif text-list-title transition-colors hover:text-pen"
-          >
-            Poems →
-          </Link>
-        </div>
-      </section>
-    </div>
+    </li>
   );
 }
