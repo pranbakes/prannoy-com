@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import SiteChrome from "@/components/site-chrome";
-import { Circle } from "@/components/red-pen";
 
 export const metadata: Metadata = {
   title: "Not found · Prannoy Nambiar",
@@ -10,18 +9,18 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <SiteChrome>
-      <div className="mx-auto flex max-w-4xl flex-col items-start px-6 py-24">
-        <h1 className="font-serif text-page-h1 font-medium">
-          Nothing <Circle>here</Circle>.
+      <div className="mx-auto max-w-[1120px] px-6 pt-21 pb-24">
+        <h1 className="font-serif text-[clamp(44px,6vw,76px)] leading-none tracking-[-0.02em]">
+          Nothing here.
         </h1>
-        <p className="mt-4 font-hand text-lg text-pen">
-          wrong page, or a page that never got written
+        <p className="mt-5 font-serif text-[21px] text-muted">
+          Wrong page, or a page that never got written.
         </p>
         <Link
           href="/"
-          className="mt-8 border-b border-dashed border-rule pb-1 text-sm text-muted transition-colors hover:text-pen"
+          className="mt-6 inline-block py-2 text-ui text-maroon underline underline-offset-[3px] hover:text-ink"
         >
-          back to the front page
+          Back to the front page
         </Link>
       </div>
     </SiteChrome>

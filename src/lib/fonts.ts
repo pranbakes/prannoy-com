@@ -1,19 +1,17 @@
-import { EB_Garamond, Inter, Caveat } from "next/font/google";
+import { EB_Garamond, Anek_Latin } from "next/font/google";
 
+// Poems, essays, anything in Prannoy's own voice.
 export const ebGaramond = EB_Garamond({
   variable: "--font-eb-garamond",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
 
-export const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-export const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["600"],
+// Labels, dates, navigation. "Anek" means "many"; Ek Type drew it alongside
+// nine Indian scripts, Malayalam included.
+export const anekLatin = Anek_Latin({
+  variable: "--font-anek-latin",
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
 });

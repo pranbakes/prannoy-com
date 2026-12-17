@@ -1,0 +1,49 @@
+items:
+  - image: /images/drawings/bag-face.jpg
+    title: Untitled
+    year: 2024
+    medium: Marker on a white paper bag
+    large: true
+    alt: A face drawn in black, blue, green and yellow marker around the handle of a paper bag
+  - image: /images/drawings/wc-fire.jpg
+    title: Untitled
+    year: 2025
+    medium: Watercolor
+    large: true
+    alt: Red and orange watercolor with streams of black dashes
+  - image: /images/drawings/bag-line.jpg
+    title: Untitled
+    year: 2024
+    medium: Marker on a brown paper bag
+    large: false
+    alt: An abstract face in thick black marker lines
+  - image: /images/drawings/wc-snake.jpg
+    title: Untitled
+    year: 2025
+    medium: Watercolor
+    large: false
+    alt: Pink, blue and green watercolor curves with arrows
+  - image: /images/drawings/ink.jpg
+    title: Untitled
+    year: 2024
+    medium: Pen on kraft paper
+    large: false
+    alt: Dense black pen drawing inside a stretched frame
+  - image: /images/drawings/wc-dots.jpg
+    title: Untitled
+    year: 2025
+    medium: Watercolor
+    large: false
+    alt: Blurred red and blue dots with black crescents on yellow
+  - image: /images/drawings/wc-blue.jpg
+    title: Untitled
+    year: 2025
+    medium: Watercolor
+    large: false
+    alt: Blue painted panels crossed by a green and yellow stripe
+  - image: /images/drawings/sketch.jpg
+    title: Untitled
+    year: 2025
+    medium: Sketchbook
+    large: false
+    alt: Long curved lines and dots in a sketchbook

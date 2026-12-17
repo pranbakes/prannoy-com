@@ -44,20 +44,20 @@ export default async function TagPage({
     matchingProjects.length === 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
-      <h1 className="font-serif text-page-h1 font-medium">
-        Tagged <span className="text-pen underline">{tag}</span>
+    <div className="mx-auto max-w-[1120px] px-6 pt-16 pb-21">
+      <h1 className="font-serif text-[clamp(44px,6vw,76px)] leading-none tracking-[-0.02em]">
+        Tagged <span className="text-maroon">{tag}</span>
       </h1>
 
       {matchingEssays.length > 0 && (
         <section className="mt-10">
-          <h2 className="font-hand text-lg text-pen">essays</h2>
-          <ul className="mt-2 divide-y divide-dashed divide-rule">
+          <h2 className="text-[18px] font-semibold">essays</h2>
+          <ul className="mt-2 max-w-[760px] divide-y divide-rule">
             {matchingEssays.map(({ slug, entry }) => (
               <li key={slug} className="py-3">
                 <Link
                   href={`/essays/${slug}`}
-                  className="font-serif text-list-title"
+                  className="font-serif text-row hover:text-maroon"
                 >
                   {entry.title}
                 </Link>
@@ -69,13 +69,13 @@ export default async function TagPage({
 
       {matchingPoems.length > 0 && (
         <section className="mt-10">
-          <h2 className="font-hand text-lg text-pen">poems</h2>
-          <ul className="mt-2 divide-y divide-dashed divide-rule">
+          <h2 className="text-[18px] font-semibold">poems</h2>
+          <ul className="mt-2 max-w-[760px] divide-y divide-rule">
             {matchingPoems.map(({ slug, entry }) => (
               <li key={slug} className="py-3">
                 <Link
                   href={`/poems/${slug}`}
-                  className="font-serif text-list-title"
+                  className="font-serif text-row hover:text-maroon"
                 >
                   {entry.title}
                 </Link>
@@ -87,13 +87,13 @@ export default async function TagPage({
 
       {matchingProjects.length > 0 && (
         <section className="mt-10">
-          <h2 className="font-hand text-lg text-pen">projects</h2>
-          <ul className="mt-2 divide-y divide-dashed divide-rule">
+          <h2 className="text-[18px] font-semibold">projects</h2>
+          <ul className="mt-2 max-w-[760px] divide-y divide-rule">
             {matchingProjects.map(({ slug, entry }) => (
               <li key={slug} className="py-3">
                 <Link
-                  href="/projects"
-                  className="font-serif text-list-title"
+                  href="/#making"
+                  className="font-serif text-row hover:text-maroon"
                 >
                   {entry.title}
                 </Link>

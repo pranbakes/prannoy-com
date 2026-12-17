@@ -1,6 +1,6 @@
 # prannoy.com
 
-Personal site — essays, poems, a corkboard, and projects. Next.js (App Router) + Tailwind + Keystatic.
+Personal site: poems, essays, drawings, projects, and a shelf of books, mentors and music. Next.js (App Router) + Tailwind + Keystatic.
 
 ## Getting started
 
@@ -13,9 +13,20 @@ Open [http://localhost:3000](http://localhost:3000) for the site, [http://localh
 
 Content lives as markdown/YAML files under `content/`, edited either directly or through `/admin`.
 
+## Where things live in `/admin`
+
+- Home: the headline and the line under it, which poem and stanza opens the page, the portrait, the intro and the statement.
+- Projects: the rows under "For work" and "For myself". Set the column, the order and the small note. Essays marked "Featured on homepage" join the work column on their own.
+- Drawings: the wall. Drag to reorder. The first drawing also hangs in the frame in the room.
+- Shelf: the current book and its date, the receipt poem, and the lists of books, mentors and music.
+- Editor bio: the third-person bio at the bottom of the Poems page.
+- Essays: the share image is drawn from the title. Upload one only to override it.
+
+The design comes from the poem "The Rocking Chair". `src/styles/globals.css` says where each color is from, and `src/components/room.tsx` draws the room.
+
 ## Testing
 
-Pure logic (tag aggregation, essay anchor matching) has unit tests, run with Node's built-in test runner:
+Pure logic (tag aggregation, essay anchor matching, image sizes, dates) has unit tests, run with Node's built-in test runner:
 
 ```bash
 npm test

@@ -1,76 +1,68 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { reader } from "@/lib/reader";
-import { uniqueTags } from "@/lib/tags";
-import TagFilterRow from "@/components/tag-filter-row";
 
 export const metadata: Metadata = {
   title: "Poems",
 };
 
-export default async function PoemsIndex({
-  searchParams,
-}: {
-  searchParams: Promise<{ tag?: string }>;
-}) {
-  const { tag } = await searchParams;
-  const poems = await reader.collections.poems.all();
-  const tags = uniqueTags(poems.map((p) => p.entry));
-
-  const sorted = [...poems].sort((a, b) =>
-    a.entry.date < b.entry.date ? 1 : -1
-  );
-  const filtered = tag
-    ? sorted.filter((p) => p.entry.tags.includes(tag))
-    : sorted;
+export default async function PoemsIndex() {
+  const [all, about] = await Promise.all([
+    reader.collections.poems.all(),
+    reader.singletons.about.read(),
+  ]);
+  const poems = all.sort((a, b) => (a.entry.date < b.entry.date ? 1 : -1));
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-16">
-      <h1 className="font-serif text-page-h1 font-medium">Poems</h1>
-      <TagFilterRow tags={tags} basePath="/poems" activeTag={tag} />
-      <ul className="mt-8 divide-y divide-dashed divide-rule">
-        {filtered.map(({ slug, entry }) => (
-          <li
-            key={slug}
-            className="flex items-baseline justify-between gap-x-3 py-3"
-          >
-            <Link
-              href={`/poems/${slug}`}
-              className="font-serif text-[20px] font-medium"
-            >
-              {entry.title}
-            </Link>
-            <span className="flex items-baseline gap-3 whitespace-nowrap">
-              <span className="text-sm text-muted">
-                {entry.date.slice(0, 4)}
-              </span>
-              {entry.provenance?.journal && (
-                <span className="font-hand text-pen">
-                  {entry.provenance.journal}
+    <div className="poem-room bg-maroon text-mundu">
+      <div className="mx-auto max-w-[1120px] px-6 pt-16 pb-21">
+        <h1 className="font-serif text-[clamp(44px,6vw,76px)] leading-none tracking-[-0.02em]">
+          Poems
+        </h1>
+        <ul className="mt-11 max-w-[760px]">
+          {poems.map(({ slug, entry }) => (
+            <li key={slug} className="border-t border-maroon-rule">
+              <Link href={`/poems/${slug}`} className="group block py-5">
+                <span className="block font-serif text-[26px] leading-[1.2] group-hover:text-glow">
+                  {entry.title}
                 </span>
-              )}
-            </span>
-          </li>
-        ))}
-        {filtered.length === 0 && (
-          <li className="py-3 font-hand text-lg text-pen">
-            {tag ? `No poems tagged “${tag}”.` : "coming soon"}
-          </li>
+                <span className="mt-1 block text-[16px] text-maroon-muted">
+                  {[
+                    entry.provenance.journal,
+                    entry.provenance.year || entry.date.slice(0, 4),
+                  ]
+                    .filter(Boolean)
+                    .join(", ")}
+                </span>
+              </Link>
+            </li>
+          ))}
+          {poems.length === 0 && (
+            <li className="border-t border-maroon-rule py-5 text-maroon-muted">
+              No poems yet.
+            </li>
+          )}
+        </ul>
+        <p className="mt-9 text-[16px] text-maroon-muted">
+          Unrevised ones live at{" "}
+          <a
+            href="https://www.instagram.com/poetryonreceipts/"
+            className="text-glow underline underline-offset-[3px] hover:text-mundu"
+          >
+            Poetry on Receipts
+          </a>
+          .
+        </p>
+
+        {about?.forEditors && (
+          <section className="mt-16 max-w-[640px] border-t border-maroon-rule pt-5">
+            <h2 className="text-[18px] font-semibold">For editors</h2>
+            <p className="mt-2 font-serif text-[19px] leading-[1.5] whitespace-pre-line text-maroon-muted">
+              {about.forEditors}
+            </p>
+          </section>
         )}
-      </ul>
-      <p className="mt-10 text-sm text-muted">
-        Unrevised poems, written on receipts wherever I happen to be, go up
-        on{" "}
-        <a
-          href="https://www.instagram.com/poetryonreceipts/"
-          target="_blank"
-          rel="noreferrer"
-          className="text-pen underline underline-offset-4 transition-colors hover:text-ink"
-        >
-          Poetry on Receipts
-        </a>
-        .
-      </p>
+      </div>
     </div>
   );
 }

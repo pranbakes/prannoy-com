@@ -41,7 +41,7 @@ export function isInScope(relPath: string): boolean {
 }
 
 const HEADLINE_KEYS = new Set(["title", "dek", "description", "greeting", "tagline", "kicker"]);
-const PROSE_KEYS = new Set([...HEADLINE_KEYS, "forEditors", "circledWord"]);
+const PROSE_KEYS = new Set([...HEADLINE_KEYS, "forEditors", "circledWord", "statement", "note"]);
 
 function baseSurface(relPath: string): Surface {
   if (relPath.startsWith("content/about/workingTogether")) return "body";

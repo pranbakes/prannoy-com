@@ -30,7 +30,7 @@ export default config({
   ui: {
     navigation: {
       Writing: ["essays", "poems"],
-      Site: ["projects", "about", "home"],
+      Site: ["home", "projects", "drawings", "shelf", "about"],
     },
   },
   singletons: {
@@ -38,52 +38,161 @@ export default config({
       label: "Home",
       path: "content/home/",
       schema: {
-        kicker: fields.text({
-          label: "Kicker",
-          description:
-            "The small line above the headline. Three or four words, separated by the middle dot.",
-        }),
         greeting: fields.text({
-          label: "Greeting (h1)",
-          description: 'The hero line. Keep it short and declarative, e.g. "I build platforms where people learn and earn."',
-        }),
-        circledWord: fields.text({
-          label: "Circled word",
+          label: "Headline (h1)",
           description:
-            'Must be an exact substring of the greeting above — that word gets the hand-drawn red circle. Keep it short (one word); long words distort the shape.',
+            "The line above the room. It comes from the opening poem, so change both together.",
+        }),
+        kicker: fields.text({
+          label: "Line under the headline",
+          description: "Says whose site this is before anyone scrolls.",
+        }),
+        openingPoem: fields.relationship({
+          label: "Opening poem",
+          description: "One stanza of this poem sits right under the room.",
+          collection: "poems",
+        }),
+        openingStanza: fields.integer({
+          label: "Which stanza",
+          description: "1 for the first stanza, 2 for the second, and so on.",
+          defaultValue: 1,
+          validation: { isRequired: true, min: 1 },
+        }),
+        portrait: fields.image({
+          label: "Portrait",
+          description: "Cut to a terrazzo chip on the page. Keep the face near the top center.",
+          directory: "public/images/home",
+          publicPath: "/images/home/",
+          validation: { isRequired: false },
         }),
         tagline: fields.text({
-          label: "Tagline",
-          description: "The paragraph beneath the greeting, inside the same dark section.",
+          label: "Intro",
+          description: "The short paragraph beside the portrait.",
+          multiline: true,
+        }),
+        statement: fields.text({
+          label: "Statement",
+          description: "The large line under the intro.",
           multiline: true,
         }),
       },
     }),
+    drawings: singleton({
+      label: "Drawings",
+      path: "content/drawings/",
+      schema: {
+        items: fields.array(
+          fields.object({
+            image: fields.image({
+              label: "Image",
+              directory: "public/images/drawings",
+              publicPath: "/images/drawings/",
+              validation: { isRequired: true },
+            }),
+            title: fields.text({ label: "Title", defaultValue: "Untitled" }),
+            year: fields.integer({ label: "Year" }),
+            medium: fields.text({
+              label: "Medium",
+              description: 'e.g. "Watercolor" or "Marker on a brown paper bag"',
+            }),
+            large: fields.checkbox({
+              label: "Show large",
+              description: "Large pieces stack in the first column. Two works best.",
+              defaultValue: false,
+            }),
+            alt: fields.text({
+              label: "Description for screen readers",
+              multiline: true,
+            }),
+          }),
+          {
+            label: "Drawings",
+            description:
+              "Drag to reorder. The first one also hangs in the frame on the homepage.",
+            itemLabel: (props) =>
+              [props.fields.title.value, props.fields.medium.value]
+                .filter(Boolean)
+                .join(", ") || "Drawing",
+          }
+        ),
+      },
+    }),
+    shelf: singleton({
+      label: "Shelf",
+      path: "content/shelf/",
+      schema: {
+        asOf: fields.date({
+          label: "Last updated",
+          description: 'Shows as "Now, December 2026" above the current book.',
+          validation: { isRequired: true },
+        }),
+        nowReading: fields.object(
+          {
+            title: fields.text({ label: "Title" }),
+            author: fields.text({ label: "Author" }),
+          },
+          {
+            label: "Now reading",
+            description: "Leave the title blank to hide this.",
+          }
+        ),
+        receipt: fields.object(
+          {
+            image: fields.image({
+              label: "Photo",
+              description:
+                "Check that no card details show through from the printed side.",
+              directory: "public/images/shelf",
+              publicPath: "/images/shelf/",
+              validation: { isRequired: false },
+            }),
+            place: fields.text({ label: "Where it was written" }),
+            quote: fields.text({
+              label: "Quote",
+              description: "Shown large beside the photo, one line per row.",
+              multiline: true,
+            }),
+            transcript: fields.text({
+              label: "Full poem, for screen readers",
+              multiline: true,
+            }),
+          },
+          { label: "Receipt poem" }
+        ),
+        books: fields.array(
+          fields.object({
+            title: fields.text({ label: "Title" }),
+            author: fields.text({ label: "Author" }),
+          }),
+          {
+            label: "Books I love",
+            itemLabel: (props) => props.fields.title.value || "Book",
+          }
+        ),
+        mentors: fields.array(
+          fields.object({
+            name: fields.text({ label: "Name" }),
+            role: fields.text({ label: "Role" }),
+          }),
+          {
+            label: "Creative mentors",
+            itemLabel: (props) => props.fields.name.value || "Mentor",
+          }
+        ),
+        music: fields.array(fields.text({ label: "Artist" }), {
+          label: "Music I love",
+          itemLabel: (props) => props.value || "Artist",
+        }),
+      },
+    }),
     about: singleton({
-      label: "About",
+      label: "Editor bio",
       path: "content/about/",
       schema: {
-        portrait: fields.image({
-          label: "Portrait",
-          description: "Tilted slightly. Optional; a placeholder shows if left empty.",
-          directory: "public/images/about",
-          publicPath: "/images/about/",
-          validation: { isRequired: false },
-        }),
-        bio: fields.document({
-          label: "Bio",
-          description: "The main paragraphs. One voice holding every identity together — not one paragraph per hat.",
-          formatting: { inlineMarks: true },
-        }),
-        workingTogether: fields.document({
-          label: "Get in touch",
-          description: 'Short contact line under the bio (investing, notes from readers). Include a "write to me" mailto link inline.',
-          formatting: { inlineMarks: true },
-          links: true,
-        }),
         forEditors: fields.text({
           label: "For editors",
-          description: "Third-person bio, meant to be copied for submissions. Keep it plain — no rich formatting.",
+          description:
+            "Third-person bio at the bottom of the Poems page, meant to be copied for submissions. Keep it plain.",
           multiline: true,
         }),
       },
@@ -108,18 +217,20 @@ export default config({
         featured: fields.checkbox({
           label: "Featured on homepage",
           description:
-            "Show this essay on the homepage. Keep it to the essays that answer the homepage question; everything else still appears on /essays.",
+            'List this essay under "For work" on the homepage. Everything else still appears on /essays.',
           defaultValue: false,
         }),
         tags: tags(),
         thumbnail: fields.image({
           label: "Thumbnail",
-          description: "64px index thumbnail. Not used as an in-page hero.",
+          description: "Not shown on the site right now.",
           directory: "public/images/essays",
           publicPath: "/images/essays/",
         }),
         ogImage: fields.image({
-          label: "OG image",
+          label: "Share image",
+          description:
+            "Optional. Leave it empty and the site draws one from the title, 1200 x 630.",
           directory: "public/images/essays",
           publicPath: "/images/essays/",
         }),
@@ -189,6 +300,23 @@ export default config({
       columns: ["title", "status"],
       schema: {
         title: fields.slug({ name: { label: "Title" } }),
+        column: fields.select({
+          label: "Homepage column",
+          options: [
+            { label: "For work", value: "work" },
+            { label: "For myself", value: "self" },
+          ],
+          defaultValue: "self",
+        }),
+        order: fields.integer({
+          label: "Order",
+          description: "Lower numbers come first within the column.",
+          defaultValue: 10,
+        }),
+        note: fields.text({
+          label: "Note",
+          description: 'The small line under the title, e.g. "Founded 2020, acquired 2022".',
+        }),
         description: fields.text({ label: "Description", multiline: true }),
         status: fields.select({
           label: "Status",
@@ -211,7 +339,11 @@ export default config({
           directory: "public/images/projects",
           publicPath: "/images/projects/",
         }),
-        url: fields.url({ label: "URL", validation: { isRequired: false } }),
+        // Plain text, not fields.url: that one rejects links within the site.
+        url: fields.text({
+          label: "Link",
+          description: "A full address, or a page on this site such as /essays/my-essay.",
+        }),
       },
     }),
   },

@@ -1,8 +1,8 @@
 title: Fretlore
-description: >-
-  A music theory tool for guitar. Play a chord and Fretlore names it, then
-  suggests where to go next. I built it out of my own struggle to learn the
-  guitar rather than just own one.
+column: self
+order: 1
+note: Live
+description: A music theory tool for guitarists who learn by playing.
 status: live
 tags: []
 stack: []
