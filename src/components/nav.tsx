@@ -3,7 +3,8 @@ import Link from "next/link";
 const links = [
   { href: "/poems", label: "poems" },
   { href: "/essays", label: "essays" },
-  { href: "/#drawings", label: "drawings" },
+  // From the receipt poem: "Close the box with me inside all these objects".
+  { href: "/#objects", label: "objects" },
 ];
 
 export default function Nav() {

@@ -182,8 +182,10 @@ export default async function Home() {
         </section>
       </div>
 
-      {pieces.length > 0 && <Drawings pieces={pieces} />}
-      {shelf && <Shelf shelf={shelf} />}
+      <div id="objects">
+        {pieces.length > 0 && <Drawings pieces={pieces} />}
+        {shelf && <Shelf shelf={shelf} />}
+      </div>
     </>
   );
 }
