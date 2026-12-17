@@ -90,16 +90,14 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
         </section>
         <section id="music" className="scroll-mt-8">
           <ChipHeading shape="c" color="var(--color-strat)">
-            All-time top songs
+            Now playing
           </ChipHeading>
-          <ShelfList
-            noun="songs"
-            items={shelf.songs.map((s) => ({
-              name: s.title,
-              aside: s.artist,
-              href: s.url,
-            }))}
-          />
+          {shelf.playlist.label && (
+            <p className="mb-3 text-label leading-[1.5] text-muted">
+              {shelf.playlist.label}
+            </p>
+          )}
+          <Playlist url={shelf.playlist.url} label={shelf.playlist.label} />
         </section>
       </div>
     </>
@@ -144,5 +142,35 @@ function BookChip({
     </a>
   ) : (
     chip
+  );
+}
+
+/**
+ * Spotify's own player, so the songs play right here. Signed-out visitors
+ * hear previews. Anything that isn't a Spotify playlist becomes a link.
+ */
+function Playlist({ url, label }: { url: string | null; label: string }) {
+  if (!url) return null;
+  const id = /open\.spotify\.com\/playlist\/([A-Za-z0-9]+)/.exec(url)?.[1];
+  if (!id) {
+    return (
+      <a
+        href={url}
+        className="text-[16px] font-medium text-maroon underline underline-offset-[3px] hover:text-ink"
+      >
+        Listen to the playlist
+      </a>
+    );
+  }
+  return (
+    <iframe
+      title={`Spotify playlist${label ? `, ${label}` : ""}`}
+      src={`https://open.spotify.com/embed/playlist/${id}?utm_source=generator`}
+      width="100%"
+      height="380"
+      loading="lazy"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      className="block rounded-xl border-0"
+    />
   );
 }

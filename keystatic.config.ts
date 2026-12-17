@@ -189,20 +189,19 @@ export default config({
             itemLabel: (props) => props.fields.name.value || "Mentor",
           }
         ),
-        songs: fields.array(
-          fields.object({
-            title: fields.text({ label: "Song" }),
-            artist: fields.text({ label: "Artist" }),
+        playlist: fields.object(
+          {
+            label: fields.text({
+              label: "When",
+              description: 'Shows under "Now playing", e.g. "September to December 2026".',
+            }),
             url: fields.url({
-              label: "Link",
-              description: "The song on Spotify or anywhere else. Optional.",
+              label: "Spotify playlist",
+              description: "Must be public. Paste the share link.",
               validation: { isRequired: false },
             }),
-          }),
-          {
-            label: "All-time top songs",
-            itemLabel: (props) => props.fields.title.value || "Song",
-          }
+          },
+          { label: "Now playing" }
         ),
       },
     }),
