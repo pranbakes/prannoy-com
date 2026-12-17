@@ -10,8 +10,7 @@ Every word on this site should read like Prannoy wrote it, because he did or he 
 
 These lines are from the site. Match their texture, don't copy them. If you change one of them on the site, update it here too.
 
-- "I hold the poems to the same standard as the products." (Home, intro)
-- "A stranger spends time on this, and something should be different at the end." (Home, statement)
+- "I taught middle school math, founded and sold an ed-tech company, and now lead product on an AI tutor." (Home, intro)
 - "Usually early, usually in founders attempting something I could not pull off myself." (Home, Angel investing)
 - "Poems written on the backs of receipts, wherever I happen to be." (Home, Poetry on Receipts)
 - "The writing was strong. The understanding behind it often wasn't there." (Proof of Learning After AI)
@@ -21,7 +20,7 @@ What those have in common:
 - First person, active voice, a named actor doing a plain verb.
 - A long sentence, then a short one. Vary length on purpose.
 - Concrete nouns and real numbers over adjectives: "80,000 downloads," "close to $1M ARR." Numbers must match what the essays say.
-- Range gets shown, not asserted. "I hold the poems to the same standard as the products" instead of "multidisciplinary."
+- Range gets shown, not asserted. List the jobs, as the homepage intro does, instead of writing "multidisciplinary."
 - Self-deprecation lives in a clause ("something I could not pull off myself"), not a punchline.
 - Opinions stated as opinions, then supported. No hedging, no throat-clearing.
 - Match the contractions of the page you're editing. The homepage is uncontracted after "I’m Prannoy" ("could not," "do not"); the essays use contractions.
