@@ -72,7 +72,7 @@ export default config({
         }),
         statement: fields.text({
           label: "Statement",
-          description: "The large line under the intro.",
+          description: "Optional large line under the intro. Leave it blank to hide it.",
           multiline: true,
         }),
       },
