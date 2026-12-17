@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { localImageSize } from "@/lib/local-image";
+import { newestFirst } from "@/lib/room";
 
 type Piece = {
   readonly image: string;
@@ -10,7 +11,10 @@ type Piece = {
   readonly alt: string;
 };
 
-/** The drawings wall. Pieces hang whole, never cropped to fit a grid. */
+/**
+ * The drawings wall, newest first. Pieces hang whole, never cropped to fit
+ * a grid. Within a year, the order in /admin holds.
+ */
 export default async function Drawings({
   pieces,
 }: {
@@ -22,8 +26,14 @@ export default async function Drawings({
       size: (await localImageSize(piece.image)) ?? { width: 800, height: 800 },
     }))
   );
-  const large = sized.filter((p) => p.large);
-  const rest = sized.filter((p) => !p.large);
+  const sorted = newestFirst(sized);
+  const large = sorted.filter((p) => p.large);
+  // Phones: the newest large piece runs across both columns, then every
+  // other piece follows in date order, large or not. Wider screens stack
+  // the large pieces in a column of their own.
+  const hero = large[0];
+  const flow = sorted.filter((p) => p !== hero);
+  const hasSmall = flow.some((p) => !p.large);
 
   return (
     <section id="drawings" className="bg-glow">
@@ -40,17 +50,21 @@ export default async function Drawings({
                   key={piece.image}
                   piece={piece}
                   sizes="(min-width: 800px) 352px, 100vw"
+                  className={piece === hero ? undefined : "max-sm:hidden"}
                 />
               ))}
             </div>
           )}
-          {rest.length > 0 && (
-            <div className="min-w-0 flex-[3_1_420px] max-sm:contents sm:columns-[3_140px] sm:gap-x-6">
-              {rest.map((piece) => (
+          {flow.length > 0 && (
+            <div
+              className={`min-w-0 flex-[3_1_420px] max-sm:contents sm:columns-[3_140px] sm:gap-x-6${hasSmall ? "" : " sm:hidden"}`}
+            >
+              {flow.map((piece) => (
                 <Hung
                   key={piece.image}
                   piece={piece}
                   sizes="(min-width: 800px) 220px, 50vw"
+                  className={piece.large ? "sm:hidden" : undefined}
                 />
               ))}
             </div>
@@ -64,13 +78,15 @@ export default async function Drawings({
 function Hung({
   piece,
   sizes,
+  className,
 }: {
   piece: Piece & { size: { width: number; height: number } };
   sizes: string;
+  className?: string;
 }) {
   const titleAndYear = [piece.title, piece.year].filter(Boolean).join(", ");
   return (
-    <figure className="break-inside-avoid">
+    <figure className={className ? `break-inside-avoid ${className}` : "break-inside-avoid"}>
       <Image
         src={piece.image}
         alt={piece.alt}

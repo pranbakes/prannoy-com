@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   monthAndYear,
+  newestFirst,
   shortTitle,
   splitTitle,
 } from "./room.ts";
@@ -32,4 +33,19 @@ test("splitTitle keeps everything after the first colon", () => {
     title: "Why AI Struggles to Teach",
     subtitle: "",
   });
+});
+
+test("newestFirst sorts by year, keeps list order within a year, puts undated last", () => {
+  const pieces = [
+    { id: "a", year: 2024 },
+    { id: "b", year: 2025 },
+    { id: "c", year: null },
+    { id: "d", year: 2021 },
+    { id: "e", year: 2025 },
+  ];
+  assert.deepEqual(
+    newestFirst(pieces).map((p) => p.id),
+    ["b", "e", "a", "d", "c"]
+  );
+  assert.deepEqual(pieces.map((p) => p.id), ["a", "b", "c", "d", "e"]);
 });

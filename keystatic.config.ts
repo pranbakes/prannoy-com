@@ -108,7 +108,7 @@ export default config({
           {
             label: "Drawings",
             description:
-              "Drag to reorder. The first one also hangs in the frame on the homepage.",
+              "The wall shows the newest year first, and this order within a year. The first one here also hangs in the frame on the homepage.",
             itemLabel: (props) =>
               [props.fields.title.value, props.fields.medium.value]
                 .filter(Boolean)
