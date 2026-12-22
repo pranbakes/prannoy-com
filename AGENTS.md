@@ -55,7 +55,7 @@ The full list lives in `scripts/voice/rules.ts` and is enforced automatically. T
 
 Don't touch poems for voice or style unless Prannoy asks. The linter skips `content/poems/` on purpose.
 
-Never reword, trim, or repunctuate his poem lines where the site quotes them either. That covers the homepage headline (`greeting`, from "The Rocking Chair") and the receipt poem's `quote` and `transcript` in `content/shelf/index.yaml`. If a line looks wrong, ask him.
+Never reword, trim, or repunctuate his poem lines where the site quotes them either. That covers the stanza from "The Rocking Chair" in the homepage poem band (openingPoem and openingStanza in content/home/index.yaml) and the receipt poem's quote and transcript in content/shelf/index.yaml. The homepage greeting ("Hi, I’m Prannoy.") is ordinary headline copy now, not a poem line, so the voice rules apply to it. Any poem line the site quotes stays labeled as his poem, with the title or "From the poem I wrote on this receipt." If a line looks wrong, ask him.
 
 ### The check runs itself
 
