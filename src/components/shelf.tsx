@@ -32,8 +32,7 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
                   className="h-auto w-full"
                 />
                 <figcaption className="pt-2.5 text-[15px] leading-[1.45] text-muted">
-                  Written on the back of a receipt
-                  {receipt.place && `, ${receipt.place}`}. More at{" "}
+                  {receipt.place && `${receipt.place}. `}More at{" "}
                   <a
                     href="https://www.instagram.com/poetryonreceipts/"
                     className="text-maroon underline underline-offset-2 hover:text-ink"
@@ -46,17 +45,27 @@ export default async function Shelf({ shelf }: { shelf: ShelfContent }) {
             )}
             <div className="flex min-w-0 flex-[1.5_1_300px] flex-col justify-between gap-9">
               {receipt.quote && (
-                <h2 className="flex flex-col gap-[0.28em] font-serif text-[clamp(32px,4.3vw,55px)] leading-[1.1] tracking-[-0.015em] text-wrap text-maroon">
-                  {receipt.quote.split("\n").map((line) => (
-                    <span key={line}>{line}</span>
-                  ))}
-                </h2>
+                <figure>
+                  {/* The quote marks sit outside his lines, which stay as written. */}
+                  <blockquote className="flex flex-col gap-[0.28em] font-serif text-[clamp(32px,4.3vw,55px)] leading-[1.1] tracking-[-0.015em] text-wrap text-maroon">
+                    {receipt.quote.split("\n").map((line, i, lines) => (
+                      <span key={line} className="pl-[0.42em]">
+                        {i === 0 && <span className="-ml-[0.42em]">“</span>}
+                        {line}
+                        {i === lines.length - 1 && "”"}
+                      </span>
+                    ))}
+                  </blockquote>
+                  <figcaption className="mt-5 text-ui leading-[1.4]">
+                    From the poem I wrote on this receipt.
+                  </figcaption>
+                </figure>
               )}
               {nowReading.title && (
                 <div>
-                  <h3 className="mb-3.5 text-[18px] leading-tight font-semibold">
+                  <h2 className="mb-3.5 text-[18px] leading-tight font-semibold">
                     Now reading ({monthAndYear(shelf.asOf)}):
-                  </h3>
+                  </h2>
                   <BookChip {...nowReading} />
                 </div>
               )}

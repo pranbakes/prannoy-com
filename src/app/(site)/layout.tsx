@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteChrome from "@/components/site-chrome";
 
 const description =
-  "Poems, essays, drawings and products by Prannoy Nambiar, in Brooklyn.";
+  "Poems, essays, drawings and side projects by Prannoy Nambiar, a poet and product lead in Brooklyn.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
