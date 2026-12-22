@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChipHeading, chipShapes } from "@/components/chip";
-import Drawings from "@/components/drawings";
 import Room from "@/components/room";
 import Shelf from "@/components/shelf";
 import Stanza from "@/components/stanza";
@@ -46,63 +45,16 @@ export default async function Home() {
     <>
       <section className="bg-glow">
         <div className="mx-auto max-w-[1120px] px-6 pt-8 pb-1.5 text-center">
-          <h1 className="font-serif text-[clamp(50px,9.2vw,124px)] leading-[0.98] tracking-[-0.025em]">
+          <h1 className="font-serif text-[clamp(54px,10vw,132px)] leading-[0.98] tracking-[-0.025em]">
             {home.greeting}
           </h1>
           {home.kicker && (
-            <p className="mt-4 text-ui leading-[1.4] font-medium text-balance sm:mt-7 sm:text-[19px]">
+            <p className="mt-3 text-[18px] leading-[1.4] font-medium text-balance sm:mt-5 sm:text-[24px]">
               {home.kicker}
             </p>
           )}
         </div>
         <Room framed={pieces[0]?.image} />
-      </section>
-
-      <section id="poems" className="bg-maroon text-mundu">
-        <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-9 px-6 py-12 sm:gap-12 sm:py-19">
-          {openingPoem && stanza && (
-            <div className="max-w-[690px] flex-[1_1_320px] font-serif">
-              <Stanza
-                stanza={stanza}
-                className="text-[20px] leading-[1.6] sm:text-poem-body"
-              />
-              <Link
-                href={`/poems/${home.openingPoem}`}
-                className="mt-5 inline-block py-2 font-sans text-ui font-medium text-glow underline underline-offset-[5px] hover:text-mundu"
-              >
-                {[
-                  openingPoem.title,
-                  openingPoem.provenance.journal,
-                  openingPoem.provenance.year,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}
-              </Link>
-            </div>
-          )}
-          <div className="min-w-0 flex-[0_1_320px]">
-            <h2 className="mb-3 text-[20px] font-semibold">More poems</h2>
-            <ul>
-              {otherPoems.map(({ slug, entry }) => (
-                <li key={slug} className="border-t border-maroon-rule">
-                  <Link
-                    href={`/poems/${slug}`}
-                    className="group block py-3 font-serif text-[20px] leading-[1.35]"
-                  >
-                    <span className="group-hover:text-glow">{entry.title}</span>
-                    {entry.provenance.journal && (
-                      <span className="block font-sans text-label leading-[1.7] text-maroon-muted">
-                        {[entry.provenance.journal, entry.provenance.year]
-                          .filter(Boolean)
-                          .join(", ")}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
       </section>
 
       <section className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-[52px] gap-y-7 px-6 pt-13 pb-12 sm:pt-[84px] sm:pb-[76px]">
@@ -129,7 +81,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-11 px-6 pb-14 sm:pb-[84px] md:grid-cols-3">
+      <div className="mx-auto grid max-w-[1120px] gap-x-11 gap-y-11 px-6 pb-14 sm:pb-[84px] md:grid-cols-[1.5fr_1fr_1fr]">
         <section id="essays" className="scroll-mt-8">
           <ChipHeading shape="a" color="var(--color-board)">
             Essays
@@ -188,12 +140,91 @@ export default async function Home() {
         </section>
       </div>
 
+      <section id="poems" className="bg-maroon text-mundu">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-9 px-6 py-12 sm:gap-12 sm:py-19">
+          {openingPoem && stanza && (
+            <div className="max-w-[690px] flex-[1_1_320px] font-serif">
+              <h2 className="mb-4 font-sans text-[20px] font-semibold">
+                From my poem “{openingPoem.title}”
+              </h2>
+              <blockquote>
+                <Stanza
+                  stanza={stanza}
+                  className="text-[20px] leading-[1.6] sm:text-poem-body"
+                />
+              </blockquote>
+              <p className="mt-5 flex flex-wrap items-baseline gap-x-4 font-sans text-ui">
+                <Link
+                  href={`/poems/${home.openingPoem}`}
+                  className="py-2 font-medium text-glow underline underline-offset-[5px] hover:text-mundu"
+                >
+                  Read the full poem
+                </Link>
+                {openingPoem.provenance.journal && (
+                  <span className="text-label text-maroon-muted">
+                    {[
+                      openingPoem.provenance.journal,
+                      openingPoem.provenance.year,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </span>
+                )}
+              </p>
+            </div>
+          )}
+          <div className="min-w-0 flex-[0_1_320px]">
+            <h2 className="mb-3 text-[20px] font-semibold">More poems</h2>
+            <ul>
+              {otherPoems.map(({ slug, entry }) => (
+                <li key={slug} className="border-t border-maroon-rule">
+                  <Link
+                    href={`/poems/${slug}`}
+                    className="group block py-3 font-serif text-[20px] leading-[1.35]"
+                  >
+                    <span className="group-hover:text-glow">{entry.title}</span>
+                    {entry.provenance.journal && (
+                      <span className="block font-sans text-label leading-[1.7] text-maroon-muted">
+                        {[entry.provenance.journal, entry.provenance.year]
+                          .filter(Boolean)
+                          .join(", ")}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <div id="objects">
-        {pieces.length > 0 && <Drawings pieces={pieces} />}
         {shelf && <Shelf shelf={shelf} />}
+        {pieces.length > 0 && (
+          <section id="drawings" className="bg-glow">
+            <div className="mx-auto flex max-w-[1120px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-6 py-10 sm:py-14">
+              <h2 className="font-serif text-[clamp(32px,4vw,52px)] leading-none tracking-[-0.02em]">
+                Drawings
+              </h2>
+              <Link
+                href="/drawings"
+                className="py-2 text-[16px] font-medium underline underline-offset-[3px] hover:text-maroon"
+              >
+                See all {pieces.length}, {yearsOf(pieces)}
+              </Link>
+            </div>
+          </section>
+        )}
       </div>
     </>
   );
+}
+
+function yearsOf(pieces: readonly { year: number | null }[]) {
+  const years = pieces.map((p) => p.year).filter((y): y is number => y !== null);
+  if (years.length === 0) return "";
+  const [first, last] = [Math.min(...years), Math.max(...years)];
+  return first === last ? `${first}` : `${first} to ${last}`;
 }
 
 function Row({

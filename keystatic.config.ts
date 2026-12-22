@@ -41,15 +41,15 @@ export default config({
         greeting: fields.text({
           label: "Headline (h1)",
           description:
-            "The line above the room. It comes from the opening poem, so change both together.",
+            "Says whose site this is, above the room. Also shows on shared links.",
         }),
         kicker: fields.text({
           label: "Line under the headline",
-          description: "Says whose site this is before anyone scrolls.",
+          description: "Says what the site holds.",
         }),
         openingPoem: fields.relationship({
           label: "Opening poem",
-          description: "One stanza of this poem sits right under the room.",
+          description: "One stanza of this poem sits right under the room, labeled with the poem's title.",
           collection: "poems",
         }),
         openingStanza: fields.integer({
