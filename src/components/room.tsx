@@ -99,8 +99,8 @@ function Scene({
           </a>
         </g>
       </g>
-      <g className="rock">
-        <g transform={layout.chair}>
+      <g transform={layout.chair}>
+        <g className="rock">
           <a href="#poems" aria-label="Poems">
             <Chair />
             <Label x={232} y={-310} size={22 * k}>
