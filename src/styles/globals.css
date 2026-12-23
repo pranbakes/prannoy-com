@@ -91,10 +91,11 @@ blockquote {
   text-wrap: pretty;
 }
 
-/* The chair rocks. The origin is where the near rocker meets the floor. */
+/* The chair rocks. The origin is where the near rocker meets the floor, in the
+   chair's own coordinates, so it holds wherever a layout puts the chair. */
 .rock {
   transform-box: view-box;
-  transform-origin: 800px 404px;
+  transform-origin: 124px 0;
   animation: rock 2.8s ease-in-out infinite alternate;
 }
 
