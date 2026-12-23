@@ -47,7 +47,7 @@ The full list lives in `scripts/voice/rules.ts` and is enforced automatically. T
 - Don't label significance ("significantly," "importantly," "crucially"). Show it.
 - Don't open with a sweeping statement about the world. Don't close with a summary or an inspirational line. Start and end on substance.
 - The homepage intro stays in first person. No "you" in it. The editor bio on the Poems page is the one third-person exception.
-- Don't name Coursera anywhere in the site's own copy (home, projects, the editor bio, metadata).
+- Don't name Coursera in the site's own copy (home, projects, the editor bio, metadata). The one exception is its row in the homepage Work list (`content/projects/coursera/index.yaml`).
 - Every study an essay cites names the researcher and links to the source.
 - Headlines (titles, deks, the homepage kicker, greeting and tagline, essay section headings, page titles) get zero tolerance: a warning anywhere else is an error there.
 

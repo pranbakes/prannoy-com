@@ -6,6 +6,12 @@
       "file": "content/essays/the-full-loop-from-learning-to-proof-of-capability/index.mdoc",
       "text": "eight in ten learners on Coursera",
       "_why": "Cited stat. Prannoy approved keeping it, 2026-12-07."
+    },
+    {
+      "rule": "employer-name",
+      "file": "content/projects/coursera/index.yaml",
+      "text": "Coursera",
+      "_why": "The Work list names his current job. Prannoy approved it, 2026-12-22."
     }
   ]
 }
