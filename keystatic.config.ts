@@ -304,7 +304,12 @@ export default config({
           {
             journal: fields.text({ label: "Journal" }),
             year: fields.text({ label: "Year" }),
-            url: fields.url({ label: "URL", validation: { isRequired: false } }),
+            url: fields.url({
+              label: "URL",
+              description:
+                "Where the poem first appeared. If it can't be read online, link to the page that sells the issue.",
+              validation: { isRequired: false },
+            }),
           },
           {
             label: "Provenance",
