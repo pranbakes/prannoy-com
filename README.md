@@ -19,8 +19,8 @@ Content lives as markdown/YAML files under `content/`, edited either directly or
 - Projects: the rows under "Work" and "Play". Set the column, the order and the small note.
 - Drawings: the wall, newest year first. Drag to reorder within a year. The first drawing in the list also hangs in the frame in the room.
 - Shelf: the current book and its date, the receipt poem, the lists of books and mentors, and the Spotify playlist under "Now playing". Books can carry a link.
-- Editor bio: the third-person bio at the bottom of the Poems page.
-- Essays: the ones marked "Featured on homepage" show in the Essays list there. The share image is drawn from the title; upload one only to override it.
+- Editor bio: the third-person bio at the bottom of the Poems page. The footer's "bio" link goes there, and the Home portrait is the download beside it.
+- Essays: the ones marked "Featured on homepage" show in the Essays list there. The share image is drawn from the title; upload one only to override it. To give an essay a subtitle, start the body with one italic line and a divider.
 
 The design comes from the poem "The Rocking Chair". `src/styles/globals.css` says where each color is from, and `src/components/room.tsx` draws the room.
 
