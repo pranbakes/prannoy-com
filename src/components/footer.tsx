@@ -3,6 +3,7 @@ import NewsletterSignup from "@/components/newsletter-signup";
 import { CONTACT_MAILTO } from "@/lib/mailto";
 
 const links = [
+  { href: "/poems#bio", label: "bio" },
   { href: "https://www.linkedin.com/in/prannoynambiar", label: "linkedin" },
   { href: "https://twitter.com/prannoy", label: "twitter" },
   { href: "https://github.com/pranbakes", label: "github" },

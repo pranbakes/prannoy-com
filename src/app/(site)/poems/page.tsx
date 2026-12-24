@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { CONTACT_MAILTO } from "@/lib/mailto";
 import { reader } from "@/lib/reader";
 
 export const metadata: Metadata = {
@@ -7,9 +8,10 @@ export const metadata: Metadata = {
 };
 
 export default async function PoemsIndex() {
-  const [all, about] = await Promise.all([
+  const [all, about, home] = await Promise.all([
     reader.collections.poems.all(),
     reader.singletons.about.read(),
+    reader.singletons.home.read(),
   ]);
   const poems = all.sort((a, b) => (a.entry.date < b.entry.date ? 1 : -1));
 
@@ -55,11 +57,33 @@ export default async function PoemsIndex() {
         </p>
 
         {about?.forEditors && (
-          <section className="mt-16 max-w-[640px] border-t border-maroon-rule pt-5">
+          <section
+            id="bio"
+            className="mt-16 max-w-[640px] scroll-mt-8 border-t border-maroon-rule pt-5"
+          >
             <h2 className="text-[18px] font-semibold">For editors</h2>
             <p className="mt-2 font-serif text-[19px] leading-[1.5] whitespace-pre-line text-maroon-muted">
               {about.forEditors}
             </p>
+            {home?.portrait && (
+              <p className="mt-4 text-[16px] leading-[1.6] text-maroon-muted">
+                <a
+                  href={home.portrait}
+                  download="prannoy-nambiar.png"
+                  className="text-glow underline underline-offset-[3px] hover:text-mundu"
+                >
+                  Download a portrait for the web
+                </a>
+                . For print, email{" "}
+                <a
+                  href={CONTACT_MAILTO}
+                  className="text-glow underline underline-offset-[3px] hover:text-mundu"
+                >
+                  hi@prannoy.com
+                </a>
+                .
+              </p>
+            )}
           </section>
         )}
       </div>
