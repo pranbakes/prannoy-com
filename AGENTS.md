@@ -10,7 +10,7 @@ Every word on this site should read like Prannoy wrote it, because he did or he 
 
 These lines are from the site. Match their texture, don't copy them. If you change one of them on the site, update it here too.
 
-- "I taught middle school math, founded and sold an ed-tech company, and now lead product on an AI tutor." (Home, intro)
+- "I write and perform poetry, publish essays, and build products for learning." (Home, intro)
 - "Usually early, usually in founders attempting something I could not pull off myself." (Home, Angel investing)
 - "Poems written on the backs of receipts, wherever I happen to be." (Home, Poetry on Receipts)
 - "The writing was strong. The understanding behind it often wasn't there." (Proof of Learning After AI)
