@@ -12,7 +12,7 @@ type Piece = {
 };
 
 /**
- * The drawings page, newest first. Pieces hang whole, never cropped to fit
+ * The doodles page, newest first. Pieces hang whole, never cropped to fit
  * a grid. Within a year, the order in /admin holds.
  */
 export default async function Drawings({
@@ -41,7 +41,7 @@ export default async function Drawings({
     <section id="drawings" className="bg-glow">
       <div className="mx-auto max-w-[1120px] px-6 pt-12 pb-8 sm:pt-18 sm:pb-19">
         <Heading className="mb-[30px] font-serif text-[clamp(40px,5.4vw,68px)] leading-none tracking-[-0.02em]">
-          Drawings
+          Doodles
         </Heading>
         {/* Phones get two columns under the first piece, which runs across both. */}
         <div className="max-sm:columns-2 max-sm:gap-x-5 sm:flex sm:flex-wrap sm:items-start sm:gap-6">
