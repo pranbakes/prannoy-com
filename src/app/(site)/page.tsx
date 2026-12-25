@@ -204,10 +204,10 @@ export default async function Home() {
           <section id="drawings" className="bg-glow">
             <div className="mx-auto flex max-w-[1120px] flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-6 py-10 sm:py-14">
               <h2 className="font-serif text-[clamp(32px,4vw,52px)] leading-none tracking-[-0.02em]">
-                Drawings
+                Doodles
               </h2>
               <Link
-                href="/drawings"
+                href="/doodles"
                 className="py-2 text-[16px] font-medium underline underline-offset-[3px] hover:text-maroon"
               >
                 See all {pieces.length}, {yearsOf(pieces)}

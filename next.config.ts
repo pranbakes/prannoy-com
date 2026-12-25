@@ -74,6 +74,8 @@ const nextConfig: NextConfig = {
       // either page can come back without browsers remembering the move.
       { source: "/about", destination: "/", permanent: false },
       { source: "/projects", destination: "/#play", permanent: false },
+      // The drawings page was renamed. Old links still land on it.
+      { source: "/drawings", destination: "/doodles", permanent: false },
       ...MIGRATED_ESSAY_SLUGS.map((slug) => ({
         source: `/${slug}`,
         destination: `/essays/${slug}`,

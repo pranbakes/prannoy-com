@@ -456,7 +456,7 @@ function FloatingShelf({
       </a>
       {frameSrc && (
         <g transform="translate(52 -52) scale(0.78)">
-          <a href="/drawings" aria-label="Drawings">
+          <a href="/doodles" aria-label="Doodles">
             <rect
               x="-66"
               y="-66"
@@ -473,7 +473,7 @@ function FloatingShelf({
               preserveAspectRatio="xMidYMid slice"
             />
             <Label x={0} y={-77} size={22 * k}>
-              drawings
+              doodles
             </Label>
           </a>
         </g>
