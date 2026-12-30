@@ -118,8 +118,8 @@ export default async function EssayPage({
 
       <footer className="mt-13 max-w-[580px] border-t border-rule pt-6">
         <p className="font-serif text-essay-body leading-[1.5]">
-          I write The Full Loop, one email a month on whether learning products
-          work.{" "}
+          I write a newsletter called The Full Loop, one email a month on whether
+          learning products work.{" "}
           <a
             href="#newsletter"
             className="text-maroon underline underline-offset-[3px] hover:text-ink"

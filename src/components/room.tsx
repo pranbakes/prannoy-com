@@ -91,10 +91,10 @@ function Scene({
           </a>
         </g>
         <g transform="translate(46 -96)">
-          <a href="#play" aria-label="Side projects">
+          <a href="#play" aria-label="Play">
             <Lamp />
             <Label x={-10} y={-102} size={14 * k}>
-              side projects
+              play
             </Label>
           </a>
         </g>

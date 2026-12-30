@@ -42,7 +42,7 @@ export default function NewsletterSignup() {
   const pitch = (
     <>
       <h2 className="font-serif text-[26px] leading-[1.2] font-medium">
-        The Full Loop
+        The Full Loop, my newsletter
       </h2>
       <p className="mt-1 font-serif text-[19px] leading-[1.4] text-board-muted">
         One email a month on whether learning products work.
