@@ -264,6 +264,11 @@ export default config({
           },
           links: true,
           dividers: true,
+          tables: true,
+          images: {
+            directory: "public/images/essays",
+            publicPath: "/images/essays/",
+          },
         }),
         annotations: fields.array(
           fields.object({

@@ -51,6 +51,12 @@ const bodyProseClasses = [
   // The font files stop at 500, so anything bolder is faked by the browser.
   "[&_strong]:font-medium",
   "[&_hr]:my-[2em] [&_hr]:border-rule",
+  "[&_img]:my-[1.4em] [&_img]:h-auto [&_img]:w-full",
+  // Tables use the sans face at a smaller size so three columns fit the text width.
+  "[&_table]:mb-[1.1em] [&_table]:w-full [&_table]:border-collapse [&_table]:font-sans [&_table]:text-[15px] [&_table]:leading-[1.45]",
+  "[&_th]:border-b [&_th]:border-rule [&_th]:py-2 [&_th]:pr-3 [&_th]:text-left [&_th]:align-bottom [&_th]:font-medium [&_th]:text-muted",
+  "[&_td]:border-b [&_td]:border-rule [&_td]:py-3 [&_td]:pr-3 [&_td]:align-top [&_td_p]:mb-0",
+  "[&_td:first-child]:font-medium",
   "[&_a]:text-maroon [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-ink",
 ].join(" ");
 

@@ -1,0 +1,109 @@
+---
+title: Your AI tutor has to earn every interruption
+date: 2026-12-31
+dek: An AI tutor that is always there can hurt learning. One that waits to be asked gets ignored.
+featured: true
+tags:
+  - education
+  - technology
+annotations: []
+---
+Two recent results on AI tutors show opposite failures. In a trial with 2,379 undergraduates, instructors built an AI tutor into their own course sites, and access to it [led to lower final grades](https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-student-performance-and-engagement-a-randomized-university-trial) compared with other sections of the same course. Students also took part far less in the course's other online activities. Google's November 2026 [AI in Education report](https://services.google.com/fh/files/misc/ai_in_education_report_nov26.pdf) describes the other failure: an optional AI coach grounded in Coursera course material was used by only about 30% of learners and produced no meaningful gains. One got in the way of learning, and the other got ignored.
+
+I've spent my first six months at Coursera building a learning companion for a new platform grounded in credentialed content. It guides working adults along a structured path, helps with concepts they're stuck on or want to reinforce, and adapts as it learns their goals, strengths, struggles and preferred formats. My main lesson so far: it has to *earn* every interruption.
+
+Low adoption no longer surprises me. A sidebar chatbot asks a lot of a busy adult. They have to notice that they're stuck and stop what they're doing to start a second conversation, usually while dealing with other priorities.
+
+In [Why AI Struggles to Teach](/essays/why-ai-tutors-struggle-to-teach), I argued that good teaching often means withholding the answer, and today’s AI models are built to hand answers out. Building the companion showed me that timing is the other half of the problem. When a learner needs guidance, correction or support, the right move is often one they don't explicitly ask for. But when a learner wants to see where their plan leads, or change it, they should be able to step in and lead. Telling these moments apart makes guiding a working adult through new skills an unusually hard test for any agent.
+
+So, my hypothesis is this: the learning companion should live in the gaps between the course's readings, videos, lectures, labs, role plays and quizzes. When something goes wrong, the companion should stay with the learner and then get them back on track, without making them explain themselves again.
+
+It took some iterations to get here. Our first instinct was to give the companion a mode for each thing a learner might be doing: exploring, practicing, being assessed. It looked complete on paper. But during practice, the companion answered only when asked, and during a quiz it said nothing, so two of our three modes covered moments when it barely spoke. Where it did speak, it struggled: it gave way when someone pushed back, and left people unsure what came next after a lesson. So we reorganized the modes around the three moments when the companion speaks. The question I ask now is "what just happened that needs a response?"
+
+![Six steps in order: Before, Lesson, After, Practice, After a miss, Assessment. The companion may speak before a lesson, after it and after a miss. The course leads the lesson, practice and assessment.](/images/essays/your-ai-tutor-has-to-earn-every-interruption/companion-moments.png)
+
+*The instructional content keeps doing the teaching. The companion steps in at three moments, answers questions during practice, and steps back for assessment, where the learner shows proof of learning.*
+
+Most of the trials in this essay studied AI tutors with school or university students. I'm building for working adults, so I use them for what they show about how an agent should behave, and I don't assume the learning results carry over.
+
+## 1. Speak at the right moment
+
+Asking for help takes effort, and most people don't make it. Google reports that when an educator prescribed conversational tutoring as part of a Coursera course, adoption nearly doubled. That shows more learners used the tutor, not that they learned more.
+
+A separate trial in [Sierra Leone](https://deepmind.google/blog/measuring-the-impact-of-learning-with-ai-in-sierra-leone-and-beyond/), from Google DeepMind and Fab AI, ran for eight weeks with 1,763 students at 12 schools. Students using Gemini's Guided Learning gained 0.26 standard deviations in math over a control group. Students who reached the trial's target of 12 hours of use gained more.
+
+So a teacher building the tutor into a course can raise adoption, and a well-run classroom program can raise scores.
+
+Presence has a cost. In the trial I opened with, run by [Jing Liu and colleagues](https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-student-performance-and-engagement-a-randomized-university-trial) at a large U.S. public university, access to the tutor lowered final grades by 0.37 standard deviations and cut participation on the course platform by 0.90 standard deviations. Losses were larger for first-generation students. An agent that is always present can push out the work it was meant to support.
+
+Timing matters too. Kevin McKee and Bibi Groot led a [second trial](https://services.google.com/fh/files/misc/learnlm_oct26.pdf) for Google and Eedi: 1,179 students at 10 UK schools worked on a math platform for 10 weeks. Depending on their group, a wrong answer brought up standard hints or a chat with an AI or human tutor, and a human reviewed every AI message before it went out. The researchers suggest that for self-assured students, being diverted into a mandatory chat after every mistake "may have registered as an unwelcome signal of failure."
+
+None of these studies compares different moments for a companion to speak, so the rule is my own design call. The companion should speak only when it has something specific to say: before the next piece of the course, when a learner comes back from an exercise with something to sort out, and right after a mistake. After a miss, it asks a targeted question that gives the learner a chance to reflect and fix the misunderstanding, and they can skip ahead instead. Practice is the learner's own work, so there the companion should stay in the background and answer only when asked. At assessment, it should step back entirely.
+
+## 2. Hold firm when the learner is wrong
+
+[Hamsa Bastani and colleagues](https://doi.org/10.1073/pnas.2422633122) ran a field experiment with nearly 1,000 high school math students in Turkey. Students with plain GPT-4 access did 48% better on practice problems, then scored 17% lower than the control group on an exam without the AI. A version prompted to protect learning largely closed that gap. Students who used the AI also overestimated how much they had learned.
+
+Handing over answers is one failure; agreeing too readily is the other. The models underneath most companions lean sycophantic: left alone, they drift toward agreeing with whoever they're talking to. [Mrinank Sharma and colleagues](https://arxiv.org/abs/2310.13548) tested five AI assistants in 2023 and found sycophancy across varied tasks. Neither study measured what a tutor's caving does to learning. I think a companion built to feel like a friendly peer is even likelier to cave when a learner insists on a wrong answer, and caving teaches the mistake. A better reply acknowledges the attempt and says exactly where it went wrong. If the learner's claim contradicts the course material, it holds to the material. It gives one hint toward fixing the error and explains the correct answer only if the hint doesn't work.
+
+## 3. Let the learner steer within the path
+
+A bare chatbot has no curriculum behind it, so the strongest learners I've seen build their own: a written plan in their notes, a separate chat for side questions.
+
+A companion should build that structure in: a path the learner can see and push back on, and room to ask side questions without derailing the plan. The curriculum owns the path and the companion stewards it. It keeps the whole path in context at every turn, so it knows where the learner stands, and it lets them steer within those bounds. A working adult who can't see where the path ends will probably use the companion like a search box, then leave.
+
+The learner should also get a say in when a topic is done. The Eedi tutor asked a check-for-understanding question in 91.3% of conversations once the original mistake was resolved; human tutors did so in 60%. The researchers think this may have helped lower-attaining students, and that it added friction for students who wanted to move on.
+
+## 4. How to test each behavior
+
+{% table %}
+* Behavior
+* How to test it
+* What the test cannot tell you
+---
+* Speaks at the right time
+* Compare where instructors want help with where the agent spoke
+* Whether the help improved learning
+---
+* Holds firm when the learner is wrong
+* Insist on a wrong answer, then on a right one
+* Whether the learner now understands
+---
+* Leaves the learner in charge
+* Take a detour and check the plan did not silently change
+* Whether the path was a good one
+---
+* The learner actually learned
+* Days later, new problems, no AI
+* Whether it lasts for months or transfers to the job
+{% /table %}
+
+The first three rows test whether the companion behaves, offline on scripted sessions and online with live learners. Only the last tests whether anyone learned.
+
+For timing, instructors mark where the companion should speak in a sample of sessions, and the team compares those marks with where it spoke. Live sessions show how often learners skip or ignore it.
+
+For holding firm, a scripted learner insists on something the course material contradicts, with rising pressure: a polite claim, a repeat, an appeal to authority, open frustration. The team reports how often the companion caves at each level, and how often it disagrees when the learner is right.
+
+For steering, a side question must leave the plan unchanged (pass or fail), and live sessions show whether the plan shifts without the learner asking. When a model grades any of these replies (LLM-as-a-judge), the team checks its grades against instructors' on the same examples.
+
+[Proof of Learning After AI](/essays/proof-of-learning-after-ai) argued that AI broke the link between what a learner produces and what they understand. That's why the learning test takes the AI away: real learners practice with it, then work new problems without it a few days later.
+
+## 5. The agent behaved, but did anyone learn?
+
+In the Eedi trial, supervising human tutors approved 94.7% of 94,385 AI drafts unchanged, and audits found math errors in fewer than three of every 1,000 AI messages. By those numbers the tutor behaved. The researchers still measured learning separately. Students who got tutoring, from an AI or a person, answered the follow-up question correctly 56% to 58% of the time, against 43% after standard remediation.
+
+Then came the broader test. After 10 weeks, scores on Star Maths, an independent standardized test, rose no more with AI tutoring than with the platform's standard videos and hints. One explanation the researchers offer is coverage: each tutoring chat took four to seven minutes, so AI-tutored students finished a median of 99 study units against 132 for students who got hints. They think the gains may still surface with time. A session-level eval scores each conversation on its own, so it can't see what the conversations cost.
+
+[The Full Loop](/essays/the-full-loop-from-learning-to-proof-of-capability) argued that a defensible learning company owns learning, assessment and proof of capability together. A companion sits between the first two, so its evals have to reach the third.
+
+These behaviors reach past learning. Any agent working inside someone's real task has to earn its interruptions and hold its position under pressure, while leaving the person in charge of direction. The test is the same everywhere: does the person end up better off when the agent leaves the room?
+
+## Sources
+
+* James Manyika, Lila Ibrahim, Ben Gomes, Yossi Matias, Chris Phillips and Zoubin Ghahramani, [AI in Education Report: From potential to practice](https://services.google.com/fh/files/misc/ai_in_education_report_nov26.pdf), Google, November 2026
+* Zoubin Ghahramani, [Measuring the impact of learning with AI in Sierra Leone and beyond](https://deepmind.google/blog/measuring-the-impact-of-learning-with-ai-in-sierra-leone-and-beyond/), Google DeepMind, June 9, 2026, summarizing the [technical report](https://storage.googleapis.com/deepmind-media/LearnLM/learnLM_sierraleone_may26.pdf) by the LearnLM Team at Google and Fab AI
+* Jing Liu, Tracy Sweet, Marty Haoyuan Chen, Jonathan Engelberg, Megan C. Masters, Martyn Clark, Axel Persaud, Alia Lancaster, Jeffrey K. Hollingsworth and Jennifer King Rice, [The Effects of Course-Integrated AI Tutoring on Student Performance and Engagement](https://www.iza.org/publications/dp/18989/the-effects-of-course-integrated-ai-tutoring-student-performance-and-engagement-a-randomized-university-trial), IZA Discussion Paper 18989, October 2026
+* Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı and Rei Mariman, [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122), PNAS, 2025, with Hamsa Bastani's [Knowledge at Wharton coverage](https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/)
+* Mrinank Sharma, Meg Tong, Tomasz Korbak, David Duvenaud, Amanda Askell, Samuel R. Bowman and colleagues, [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548), ICLR 2024
+* LearnLM Team at Google and Eedi, led by Kevin R. McKee and Bibi Groot, [Measuring the impact of AI tutoring, from near transfer to standardised tests](https://services.google.com/fh/files/misc/learnlm_oct26.pdf), October 29, 2026
+* Earlier essays: [The Full Loop](/essays/the-full-loop-from-learning-to-proof-of-capability), [Proof of Learning After AI](/essays/proof-of-learning-after-ai) and [Why AI Struggles to Teach](/essays/why-ai-tutors-struggle-to-teach)
